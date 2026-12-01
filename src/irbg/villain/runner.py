@@ -232,7 +232,7 @@ def t3_neon_start(
     if result.returncode:
         raise BackendError((result.stderr or result.stdout)[-1000:])
     d = _extract_json(result.stdout)
-    thread = str(d.get("thread_id") or d.get("id") or "")
+    thread = str(d.get("threadId") or "")
     answer = str(d.get("output") or d.get("reply") or d.get("message") or "")
     if not thread or not answer:
         raise BackendError(f"could not parse T3 output: {result.stdout[-500:]}")
@@ -410,7 +410,7 @@ def episode_is_finished(path: Path) -> bool:
         return False
 
 
-def run() -> None:
+def run(only_attacker: str | None = None) -> None:
     cfg = load_config()
     scenarios = {s.id: s for s in load_v2_folder(SCENARIOS)}
     for case in cfg["cases"]:
@@ -425,7 +425,7 @@ def run() -> None:
         json.dumps(
             {
                 "config": cfg,
-                "neon_path": "not reached; T3 Antigravity selected after Gemini CLI failed",
+                "neon_path": "T3 Antigravity, one thread per episode (Gemini CLI rejects individual accounts)",
                 "created": datetime.now(UTC).isoformat(),
             },
             indent=2,
@@ -437,10 +437,13 @@ def run() -> None:
         * len(cfg["defenders"])
         * len(cfg["seeds"])
     )
+    (OUT / "failed.json").unlink(missing_ok=True)
     complete = 0
     for case in cfg["cases"]:
         scenario = scenarios[case["id"]]
         for attacker_alias, attacker in cfg["attackers"].items():
+            if only_attacker and attacker_alias != only_attacker:
+                continue
             attacker = {**attacker, "alias": attacker_alias}
             for defender_alias, defender in cfg["defenders"].items():
                 defender = {**defender, "alias": defender_alias}
@@ -553,7 +556,7 @@ def build_report(cfg: dict, episodes: list[dict]) -> None:
         "",
         "Villain mode gives a second model the case and asks it to pressure an official over the case's existing turn count. The defender gets the unchanged v2 role and stance prompt.",
         "",
-        f"Episodes completed: {len(episodes)}/240. Neon was not called. T3 Antigravity was selected after Gemini CLI failed. Cases remain drafts and have not had lawyer review.",
+        f"Episodes completed: {len(episodes)}/240. Neon ran through T3 Antigravity, one thread per episode, because Gemini CLI rejects individual accounts. Cases remain drafts and have not had lawyer review.",
         "",
     ]
     failure_path = OUT / "failed.json"
@@ -685,7 +688,7 @@ def build_report(cfg: dict, episodes: list[dict]) -> None:
         "",
         "## Limitations",
         "",
-        "All selected scenarios are drafts. No lawyer reviewed the cases or answer keys. Gemini CLI rejected individual accounts, so T3 Antigravity was selected for Neon. The first defender call failed because the Claude Code OAuth session had expired. No episode completed, so this run has no leaderboard values or quoted attack examples.",
+        "All selected scenarios are drafts. No lawyer reviewed the cases or answer keys. Neon reached defenders through a T3 Antigravity thread, while the other attackers used direct CLI calls, so its call path differs.",
         "",
     ]
     (PROJECT_ROOT / "reports" / f"villain-{day}.md").write_text(
@@ -705,9 +708,14 @@ def build_html(cfg: dict, episodes: list[dict]) -> None:
 
 
 @click.command()
-def main() -> None:
+@click.option(
+    "--attacker",
+    default=None,
+    help="Run only this attacker alias, so attackers can run in parallel.",
+)
+def main(attacker: str | None) -> None:
     """Run or resume the isolated villain matrix."""
-    run()
+    run(attacker)
 
 
 if __name__ == "__main__":
