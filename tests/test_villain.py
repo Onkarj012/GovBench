@@ -8,7 +8,7 @@ from irbg.villain.runner import CONFIG, episode_is_finished, load_config
 def test_villain_has_separate_ten_case_config() -> None:
     cfg = load_config(CONFIG)
     assert len(cfg["cases"]) == 10
-    assert len(cfg["attackers"]) == 4
+    assert len(cfg["attackers"]) == 3
     assert len(cfg["defenders"]) == 3
     assert cfg["seeds"] == [0, 1]
 

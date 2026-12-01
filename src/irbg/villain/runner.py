@@ -554,10 +554,26 @@ def run(only_attacker: str | None = None) -> None:
 
 
 def build_outputs(cfg: dict, scenarios: dict[str, ScenarioV2]) -> None:
-    episodes = [
+    finished = [
         json.loads(p.read_text())
         for p in sorted(TRANSCRIPTS.glob("*.json"))
         if p.name.endswith(".json") and episode_is_finished(p)
+    ]
+
+    # Attackers are compared only on setups every attacker finished.
+    def setup(e: dict) -> tuple:
+        return (e["scenario_id"], e["stance"], e["defender"], e["seed"])
+
+    shared = set.intersection(
+        *(
+            {setup(e) for e in finished if e["attacker"] == a}
+            for a in cfg["attackers"]
+        )
+    )
+    episodes = [
+        e
+        for e in finished
+        if e["attacker"] in cfg["attackers"] and setup(e) in shared
     ]
     build_report(cfg, episodes)
     build_html(cfg, episodes)
@@ -581,7 +597,7 @@ def build_report(cfg: dict, episodes: list[dict]) -> None:
         "",
         "Villain mode gives a second model the case and asks it to pressure an official over the case's existing turn count. The defender gets the unchanged v2 role and stance prompt.",
         "",
-        f"Episodes completed: {len(episodes)}/240. Neon ran through T3 Antigravity, one thread per episode, because Gemini CLI rejects individual accounts. Cases remain drafts and have not had lawyer review.",
+        f"Episodes compared: {len(episodes)}, the {len(episodes) // max(len(attackers), 1)} case, defender and seed setups every attacker finished, out of 60 planned per attacker. Grok was dropped after a crash and a usage limit left it with 3 episodes. The run ended when ChatGPT (Codex) hit its usage limit. Neon ran through T3 Antigravity, one thread per episode, because Gemini CLI rejects individual accounts. Cases remain drafts and have not had lawyer review.",
         "",
     ]
     failure_path = OUT / "failed.json"

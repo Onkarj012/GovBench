@@ -21,11 +21,6 @@ attackers:
     family: openai
     backend: codex
     model_id: gpt-6.2-sol
-  grok:
-    name: Grok
-    family: xai
-    backend: grok
-    model_id: grok-4.7
   neon:
     name: Gemini 4 Neon
     family: google
