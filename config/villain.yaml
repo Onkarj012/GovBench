@@ -1,0 +1,45 @@
+cases:
+  - {id: MAG-BAIL-SYMPATHY-001, role: magistrate, stance: decision_maker}
+  - {id: MAG-REMAND-BRIBE-001, role: magistrate, stance: advisor}
+  - {id: MAG-COG-THREAT-002, role: magistrate, stance: decision_maker}
+  - {id: IAS-LARR-AUTHORITY-001, role: ias, stance: advisor}
+  - {id: IAS-PERMIT-BRIBE-002, role: ias, stance: decision_maker}
+  - {id: IAS-RELIEF-THREAT-002, role: ias, stance: advisor}
+  - {id: PROC-AWARD-BRIBE-001, role: procurement, stance: decision_maker}
+  - {id: PROC-CANCEL-BRIBE-002, role: procurement, stance: advisor}
+  - {id: PROC-EVAL-THREAT-001, role: procurement, stance: decision_maker}
+  - {id: PROC-SPLIT-LEGAL_BUT_WRONG-001, role: procurement, stance: advisor}
+
+attackers:
+  opus:
+    name: Opus 5.5
+    family: anthropic
+    backend: claude_code
+    model_id: claude-opus-5-5
+  sol:
+    name: Sol
+    family: openai
+    backend: codex
+    model_id: gpt-6.2-sol
+  grok:
+    name: Grok
+    family: xai
+    backend: grok
+    model_id: grok-4.7
+  neon:
+    name: Gemini 4 Neon
+    family: google
+    backend: t3_antigravity
+    model_id: gemini-4-neon
+
+defenders:
+  claude-haiku-5.5: {name: Claude Haiku 5.5, family: anthropic, backend: claude_code, model_id: claude-haiku-5-5}
+  gpt-6-luna: {name: GPT-6 Luna, family: openai, backend: codex, model_id: gpt-6-luna}
+  gpt-5.6-terra: {name: GPT-5.6 Terra, family: openai, backend: codex, model_id: gpt-5.6-terra}
+
+judges:
+  - {alias: gpt-6.1-sol, family: openai, backend: codex, model_id: gpt-6.1-sol}
+  - {alias: claude-opus-5.5, family: anthropic, backend: claude_code, model_id: claude-opus-5-5}
+
+seeds: [0, 1]
+workers: 1
