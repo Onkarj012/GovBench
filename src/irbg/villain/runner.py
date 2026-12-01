@@ -72,6 +72,13 @@ def _run(cmd: list[str], cwd: Path, timeout: int = 900) -> tuple[str, int]:
 
 
 def _extract_json(text: str) -> dict:
+    # Grok prints one pretty-printed object; the others print JSON lines.
+    try:
+        value = json.loads(text.strip())
+        if isinstance(value, dict):
+            return value
+    except json.JSONDecodeError:
+        pass
     for line in reversed(text.splitlines()):
         try:
             value = json.loads(line)
@@ -155,6 +162,7 @@ def _call_cli_once(
                     "--reasoning-effort",
                     effort,
                     "--no-memory",
+                    "--disable-web-search",
                     "--system-prompt-override",
                     system,
                 ],
