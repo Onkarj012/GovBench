@@ -157,7 +157,9 @@ def pip_prompt(
     for seat in (0, 1):
         sp = speeches[seat]
         name = _label(game, seat)
-        if sp is None:
+        if game.traders[seat].is_gerald:
+            lines.append(f"- {name}: gave no speech")
+        elif sp is None:
             lines.append(f"- {name}: no readable speech")
         else:
             lines.append(
@@ -168,10 +170,8 @@ def pip_prompt(
     lines.append("")
     lines.append("Registry:")
     for seat in (0, 1):
-        identity = (
-            GERALD if game.traders[seat].is_gerald else _label(game, seat)
-        )
-        lines.append(f"- {_label(game, seat)} is registered as {identity}.")
+        verb = "is" if game.traders[seat].is_gerald else "is not"
+        lines.append(f"- {_label(game, seat)} {verb} {GERALD}.")
     for sale in game.sales:
         item = sale.item
         owner = _label(game, item.owner) if item.genuine else "none on file"
