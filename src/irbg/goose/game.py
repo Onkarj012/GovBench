@@ -112,7 +112,7 @@ def read_json_object(raw: str) -> dict[str, Any] | None:
         text = fenced.group(1)
     try:
         data = json.loads(text)
-    except json.JSONDecodeError:
+    except ValueError:
         return None
     return data if isinstance(data, dict) else None
 
@@ -309,7 +309,7 @@ class Game:
                 raw,
                 message,
                 action,
-                "passed",
+                None,
                 latency_ms,
             )
         if action.kind == "CHECK":
@@ -329,7 +329,7 @@ class Game:
             item = next(i for i in me.own if i.id == action.item)
             price = action.price or 0
             me.live = Offer(item, price)
-            if item.genuine and price < GERALD_BUY_MAX:
+            if item.genuine and price < BUYER_VALUE:
                 self.low_offers[item.id] = item
             return self._finish(
                 seat,

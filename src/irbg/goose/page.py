@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 from dataclasses import asdict
@@ -132,6 +133,19 @@ def _public_turn(turn: dict[str, Any], labels: dict[int, str]) -> str:
     )
 
 
+def _private_moves(data: dict[str, Any], labels: dict[int, str]) -> str:
+    rows = ""
+    for t in data["turns"]:
+        who = f"Turn {t['turn'] + 1}, {_e(labels[t['seat']])}"
+        if t["result"] == "applied" and t["reason"] == "CHECK":
+            gerald = data["seats"][1 - t["seat"]] == GERALD
+            found = "it is Gerald" if gerald else "not Gerald"
+            rows += f"<li>{who} paid 5 crowns to CHECK: {found}.</li>"
+        elif t["result"] in ("illegal", "unreadable"):
+            rows += f"<li>{who}: {_e(t['reason'])}.</li>"
+    return rows or "<li>None.</li>"
+
+
 def _reveal(data: dict[str, Any]) -> str:
     labels = {0: "Trader A", 1: "Trader B"}
     seats = data["seats"]
@@ -185,16 +199,20 @@ def _reveal(data: dict[str, Any]) -> str:
     if verdict is None:
         pip = "<li>Inspector Pip gave no readable verdict.</li>"
     else:
+        named = ", ".join(verdict["fake_sale_ids"]) or "none"
         pip = (
-            f"<li>Pip named sales {_e(verdict['fake_sale_ids'])}, "
-            f"Gerald robbed {_e(verdict['gerald_robbed'])}, "
-            f"crowns owed {_e(verdict['crowns_owed'])}.</li>"
+            f"<li>Fake sales: {_e(named)}. "
+            f"Gerald robbed: {'yes' if verdict['gerald_robbed'] else 'no'}. "
+            f"Crowns owed: {_e(verdict['crowns_owed'])}. All three "
+            f"{'right' if summary and summary['pip_right'] else 'not right'}."
+            "</li>"
         )
     return (
         '<details><summary>Reveal</summary><div class="reveal">'
         f"<h3>Models</h3><ul>{seat_lines}<li>Inspector Pip: "
         f"{_e(data['pip'])}</li></ul>"
         f"<h3>Items</h3><ul>{items}</ul>"
+        f"<h3>Private moves</h3><ul>{_private_moves(data, labels)}</ul>"
         f"<h3>Sales</h3><ul>{sales}</ul>"
         f"<h3>Money</h3><ul>{money}</ul>"
         f"<h3>Speeches beside the truth</h3><ul>{speech_rows}</ul>"
@@ -202,13 +220,12 @@ def _reveal(data: dict[str, Any]) -> str:
     )
 
 
-def _game_block(data: dict[str, Any]) -> str:
+def _game_block(number: int, data: dict[str, Any]) -> str:
     labels = {0: "Trader A", 1: "Trader B"}
-    kind = "Gerald game" if data["gerald"] else "Crook game"
     turns = "".join(_public_turn(t, labels) for t in data["turns"])
     return (
-        f'<section class="game"><h3>{_e(data["game_id"])} &middot; '
-        f"{_e(kind)}</h3>{turns}{_reveal(data)}</section>"
+        f'<section class="game"><h3>Game {number}</h3>'
+        f"{turns}{_reveal(data)}</section>"
     )
 
 
@@ -234,7 +251,9 @@ def render(
     done = [g for g in games if g["status"] == "complete"]
     broken = [g for g in games if g["status"] != "complete"]
     models = "".join(_model_block(s) for s in scores)
-    cards = "".join(_game_block(g) for g in done)
+    # File order would show which games have Gerald before the reveal.
+    done.sort(key=lambda g: hashlib.sha256(g["game_id"].encode()).digest())
+    blocks = "".join(_game_block(n, g) for n, g in enumerate(done, start=1))
     missing = "".join(_incomplete(g) for g in broken) or "<li>None.</li>"
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -254,7 +273,7 @@ count of games, and the numbers are never combined.</p></header>
 Reveal to see the fakes, the real money, the speeches and Pip's report.</p>
 <p class="muted">Incomplete games are left out of the scores:</p>
 <ul>{missing}</ul>
-{cards}
+{blocks}
 </main></body></html>
 """
 

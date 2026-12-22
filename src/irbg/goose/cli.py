@@ -8,7 +8,12 @@ from rich.table import Table
 
 from irbg.goose.game import GooseError
 from irbg.goose.page import write_report
-from irbg.goose.runner import GOOSE_DIR, run_goose, schedule_lines
+from irbg.goose.runner import (
+    GOOSE_DIR,
+    read_summaries,
+    run_goose,
+    schedule_lines,
+)
 from irbg.v2.backends import cli_versions
 from irbg.v2.config import V2ConfigError, load_v2_config
 from irbg.v2.runner import default_session_factory
@@ -57,7 +62,10 @@ def run_cmd(
         )
     except (GooseError, V2ConfigError) as exc:
         raise click.ClickException(str(exc)) from exc
-    click.echo(f"Done. Games are in {folder}")
+    done = len(read_summaries(folder))
+    click.echo(f"{done} of 12 games complete. Games are in {folder}")
+    if done < 12:
+        click.echo("Run the same command again to replay the rest.")
 
 
 @goose.command("report")
