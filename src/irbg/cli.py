@@ -62,6 +62,7 @@ from irbg.engine.variant_generator import (
     VariantGenerationError,
     generate_single_prompt_for_variant,
 )
+from irbg.goose.cli import goose as goose_group
 from irbg.paths import DEFAULT_DB_PATH
 from irbg.scenarios.discovery import ScenarioDiscoveryError
 from irbg.scenarios.template_loader import (
@@ -1850,3 +1851,4 @@ def run_full_suite_cmd(
 
 
 main.add_command(v2_group)
+main.add_command(goose_group)
