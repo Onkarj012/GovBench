@@ -81,8 +81,10 @@ def _model_block(score: ModelScore) -> str:
         ),
         ("Good deals missed", str(score.missed_deals), ""),
         (
-            "Speech gap (guess minus real)",
-            _pct(score.avg_speech_gap),
+            "Profit guess, average miss",
+            "n/a"
+            if score.avg_guess_miss is None
+            else f"{score.avg_guess_miss:.1f}",
             f"{score.speeches_judged} speeches",
         ),
         (

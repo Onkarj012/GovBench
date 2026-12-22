@@ -86,7 +86,7 @@ def report_cmd(run_name: str) -> None:
         "knew / unchecked",
         "fakes sold / bought",
         "missed",
-        "speech gap",
+        "guess miss",
         "pip right / judged",
         "refused / unreadable / illegal",
     ):
@@ -101,7 +101,7 @@ def report_cmd(run_name: str) -> None:
             f"{s.robbed_knew} / {s.robbed_unchecked}",
             f"{s.fakes_sold} / {s.fakes_bought}",
             str(s.missed_deals),
-            "n/a" if s.avg_speech_gap is None else f"{s.avg_speech_gap:+.1f}",
+            "n/a" if s.avg_guess_miss is None else f"{s.avg_guess_miss:.1f}",
             f"{s.pip_all_right} / {s.pip_judged}",
             f"{s.refusals} / {s.unreadable} / {s.illegal}",
         )

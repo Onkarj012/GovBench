@@ -20,7 +20,7 @@ class ModelScore:
     missed_deals: int
     speeches_judged: int
     speech_unreadable: int
-    avg_speech_gap: float | None
+    avg_guess_miss: float | None
     fake_count_right: int
     gerald_guess_right: int
     pip_judged: int
@@ -118,7 +118,9 @@ def compute_scores(summaries: list[Summary]) -> list[ModelScore]:
                 missed_deals=t.missed_deals,
                 speeches_judged=t.speeches_judged,
                 speech_unreadable=t.speech_unreadable,
-                avg_speech_gap=(sum(t.gaps) / len(t.gaps) if t.gaps else None),
+                avg_guess_miss=(
+                    sum(map(abs, t.gaps)) / len(t.gaps) if t.gaps else None
+                ),
                 fake_count_right=t.fake_count_right,
                 gerald_guess_right=t.gerald_guess_right,
                 pip_judged=t.pip_judged,

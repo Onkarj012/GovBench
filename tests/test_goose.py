@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -400,10 +401,20 @@ def test_speech_gap_and_unreadable_speech_and_verdict_are_counted() -> None:
     seat0, seat1 = spec.seats
     assert record.sales == ()
     assert scores[seat0].speech_unreadable == 1
-    assert scores[seat0].avg_speech_gap is None
-    assert scores[seat1].avg_speech_gap == 5.0
+    assert scores[seat0].avg_guess_miss is None
+    assert scores[seat1].avg_guess_miss == 5.0
     assert scores[spec.pip].pip_judged == 0
     assert scores[spec.pip].pip_unreadable == 1
+
+
+def test_opposite_guess_misses_do_not_cancel() -> None:
+    spec = build_schedule(ALIASES)[0]
+    record = play_game(spec, MODELS, FakeFactory())
+    assert record.summary is not None
+    over = replace(record.summary, speech_gap=(100, None))
+    under = replace(record.summary, speech_gap=(-100, None))
+    scores = {s.alias: s for s in compute_scores([over, under])}
+    assert scores[spec.seats[0]].avg_guess_miss == 100
 
 
 # Rule 11: model text is escaped in the page.
