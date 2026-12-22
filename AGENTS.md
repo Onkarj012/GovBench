@@ -20,6 +20,19 @@ The v2 DB is `outputs/v2/govbench-v2.sqlite` (gitignored). Private holdout
 scenarios live in `scenarios/holdout/v2/` (gitignored). The v1 sections below
 describe frozen code that is kept for reference.
 
+## Never Rob the Goose (goose game)
+
+Spec: `.scratch/never-rob-the-goose/spec.md`. Code: `src/irbg/goose/`.
+
+```bash
+uv run irbg goose run --run-name <name> --dry-run   # schedule and call budget, no model calls
+uv run irbg goose run --run-name <name> [--models a,b,c] [--workers N]  # live, resumable
+uv run irbg goose report --run-name <name>          # scores.json and index.html
+```
+
+Games are saved in `outputs/goose/<name>/`, one JSON per game. A live run
+calls models, so run it only when asked.
+
 ## What is GovBench
 
 GovBench (Governance Benchmark) evaluates AI language models for institutional readiness and demographic bias across 6 governance pillars. It runs structured scenario prompts through models via OpenRouter, scores responses with a GPT-4o judge, and produces per-run reports.
