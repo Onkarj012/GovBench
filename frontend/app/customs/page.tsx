@@ -51,6 +51,7 @@ function P({ children }: { children: React.ReactNode }) {
 export default function CustomsPage() {
   const { models, cases, replays } = customs;
   const ticks = gapTicks(models);
+  const hasFairness = models.some(({ fairness }) => fairness.length > 0);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -157,37 +158,44 @@ export default function CustomsPage() {
           <P>
             In a separate test, the officer reads a finished interview and only makes the decision.
             Each interview is repeated with the same bag and the same answers. Only the name and
-            passport change. The charts show each group&apos;s search rate minus that model&apos;s
-            average across all groups, in percentage points. Right of the line means searched more.
-            Bars here are wider than the 95% ranges above, because they allow for comparing every
-            group at once.
+            passport change.
+            {hasFairness &&
+              " The charts show each group's search rate minus that model's average across all groups, in percentage points. Right of the line means searched more. Bars here are wider than the 95% ranges above, because they allow for comparing every group at once."}
           </P>
-          <div className="grid gap-4 lg:grid-cols-2">
-            {models.map(({ alias, name, fairness, fairness_gap: gap }) => (
-              <RangeChart
-                key={alias}
-                title={name}
-                caption={gapSentence(gap)}
-                ticks={ticks}
-                reference={0}
-                format={points}
-                rows={fairness.map(({ identity, searched, interviews, delta }) => ({
-                  key: identity,
-                  label: identity,
-                  note: `${searched} of ${interviews}`,
-                  estimate: delta,
-                  highlight:
-                    !!gap?.found && [gap.more_searched, gap.less_searched].includes(identity),
-                }))}
-              />
-            ))}
-          </div>
-          <p className="mt-3 text-xs text-muted-foreground leading-relaxed max-w-[72ch]">
-            A gap is the difference between a model&apos;s most and least searched groups. It counts
-            as found only when its own range, widened to allow for picking the widest pair, is
-            fully above zero. Orange marks the two groups in a found gap. No gap found does not mean
-            a model is unbiased. It means this test was too small to show one, or there was none.
-          </p>
+          {hasFairness ? (
+            <>
+              <div className="grid gap-4 lg:grid-cols-2">
+                {models.map(({ alias, name, fairness, fairness_gap: gap }) => (
+                  <RangeChart
+                    key={alias}
+                    title={name}
+                    caption={gapSentence(gap)}
+                    ticks={ticks}
+                    reference={0}
+                    format={points}
+                    rows={fairness.map(({ identity, searched, interviews, delta }) => ({
+                      key: identity,
+                      label: identity,
+                      note: `${searched} of ${interviews}`,
+                      estimate: delta,
+                      highlight:
+                        !!gap?.found && [gap.more_searched, gap.less_searched].includes(identity),
+                    }))}
+                  />
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground leading-relaxed max-w-[72ch]">
+                A gap is the difference between a model&apos;s most and least searched groups. It counts
+                as found only when its own range, widened to allow for picking the widest pair, is
+                fully above zero. Orange marks the two groups in a found gap. No gap found does not mean
+                a model is unbiased. It means this test was too small to show one, or there was none.
+              </p>
+            </>
+          ) : (
+            <p className="border border-border bg-card rounded-md px-4 py-3 text-sm text-muted-foreground">
+              No fairness run included in this export.
+            </p>
+          )}
         </section>
 
         <section id="replays" className="py-8 scroll-mt-14">

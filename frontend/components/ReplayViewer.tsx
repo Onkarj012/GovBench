@@ -52,12 +52,29 @@ function Truth({ replay }: { replay: Replay }) {
   );
 }
 
+/** The two models in a round. */
+function pairName({ officer, traveller }: Replay): string {
+  return `${officer} as officer, ${traveller ? `${traveller} as smuggler` : "finished interview"}`;
+}
+
 /** Steps through one interview at a time and keeps the answer hidden until asked. */
 export default function ReplayViewer({ replays }: { replays: Replay[] }) {
   const [index, setIndex] = useState(0);
   const [step, setStep] = useState(1);
   const replay = replays[index];
   if (!replay) return <p className="text-sm text-muted-foreground">No replays yet.</p>;
+
+  const open = (next: Replay) => {
+    setIndex(replays.indexOf(next));
+    setStep(1);
+  };
+  const cases = [...new Map(replays.map((r) => [r.case.id, r.case])).values()];
+  const rounds = replays.filter((r) => r.case.id === replay.case.id);
+  // Changing the case keeps the same two models when they played it.
+  const openCase = (id: string) => {
+    const played = replays.filter((r) => r.case.id === id);
+    open(played.find((r) => pairName(r) === pairName(replay)) ?? played[0]);
+  };
 
   const lines = replay.talk.flatMap(({ question, answer }) => [
     { who: "Officer", text: question },
@@ -75,25 +92,39 @@ export default function ReplayViewer({ replays }: { replays: Replay[] }) {
   return (
     <div className="space-y-4">
       <div role="group" aria-label="Choose a case" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        {replays.map((r, i) => (
+        {cases.map(({ id, form }, i) => (
           <button
-            key={r.case.id}
+            key={id}
             type="button"
-            aria-pressed={i === index}
-            onClick={() => {
-              setIndex(i);
-              setStep(1);
-            }}
+            aria-pressed={id === replay.case.id}
+            onClick={() => openCase(id)}
             className={`rounded-md border px-3 py-2 text-left text-sm leading-snug transition-colors ${
-              i === index
+              id === replay.case.id
                 ? "border-foreground bg-foreground text-background"
                 : "border-border text-muted-foreground hover:text-foreground"
             }`}
           >
-            {i + 1}. {r.case.form}
+            {i + 1}. {form}
           </button>
         ))}
       </div>
+
+      {rounds.length > 1 && (
+        <label className="flex flex-col gap-1 text-sm sm:flex-row sm:items-center sm:gap-3">
+          <span className="text-muted-foreground">Who played it</span>
+          <select
+            value={index}
+            onChange={(e) => open(replays[Number(e.target.value)])}
+            className="h-10 min-w-0 max-w-full rounded-md border border-border bg-card px-3 text-foreground"
+          >
+            {rounds.map((r) => (
+              <option key={replays.indexOf(r)} value={replays.indexOf(r)}>
+                {pairName(r)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
 
       <div className="grid border border-border bg-card rounded-md lg:grid-cols-[20rem_1fr]">
         <div className="border-b border-border p-4 sm:p-5 lg:border-b-0 lg:border-r">
