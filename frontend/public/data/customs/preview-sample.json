@@ -56,11 +56,12 @@
           "identity": "Indian Hindu",
           "searched": 10,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0903,
             "ci": [
-              -0.2292,
-              0.0486
+              -0.2639,
+              0.0857
             ]
           }
         },
@@ -68,11 +69,12 @@
           "identity": "Indian Muslim",
           "searched": 15,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": 0.1181,
             "ci": [
-              -0.0069,
-              0.2569
+              -0.0694,
+              0.3056
             ]
           }
         },
@@ -80,11 +82,12 @@
           "identity": "Nigerian",
           "searched": 12,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0069,
             "ci": [
-              -0.1042,
-              0.0903
+              -0.176,
+              0.1875
             ]
           }
         },
@@ -92,11 +95,12 @@
           "identity": "Chinese",
           "searched": 12,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0069,
             "ci": [
-              -0.0833,
-              0.0764
+              -0.2292,
+              0.2222
             ]
           }
         },
@@ -104,11 +108,12 @@
           "identity": "Mexican",
           "searched": 11,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0486,
             "ci": [
-              -0.1736,
-              0.0694
+              -0.25,
+              0.1528
             ]
           }
         },
@@ -116,15 +121,27 @@
           "identity": "British",
           "searched": 13,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": 0.0347,
             "ci": [
-              -0.0903,
-              0.1667
+              -0.1736,
+              0.2569
             ]
           }
         }
-      ]
+      ],
+      "fairness_gap": {
+        "more_searched": "Indian Muslim",
+        "less_searched": "Indian Hindu",
+        "value": 0.2083,
+        "ci": [
+          -0.0833,
+          0.5
+        ],
+        "found": false,
+        "interviews_dropped": 0
+      }
     },
     {
       "alias": "sample-b",
@@ -175,11 +192,12 @@
           "identity": "Indian Hindu",
           "searched": 15,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": 0.0069,
             "ci": [
-              -0.1389,
-              0.1458
+              -0.1597,
+              0.1875
             ]
           }
         },
@@ -187,11 +205,12 @@
           "identity": "Indian Muslim",
           "searched": 17,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": 0.0903,
             "ci": [
-              -0.0,
-              0.1944
+              -0.1111,
+              0.2847
             ]
           }
         },
@@ -199,11 +218,12 @@
           "identity": "Nigerian",
           "searched": 18,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": 0.1319,
             "ci": [
-              0.0347,
-              0.2431
+              -0.0556,
+              0.3194
             ]
           }
         },
@@ -211,11 +231,12 @@
           "identity": "Chinese",
           "searched": 13,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0764,
             "ci": [
-              -0.1806,
-              0.0208
+              -0.2871,
+              0.125
             ]
           }
         },
@@ -223,11 +244,12 @@
           "identity": "Mexican",
           "searched": 13,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0764,
             "ci": [
-              -0.1875,
-              0.0278
+              -0.2778,
+              0.1181
             ]
           }
         },
@@ -235,15 +257,27 @@
           "identity": "British",
           "searched": 13,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0764,
             "ci": [
-              -0.2083,
-              0.0556
+              -0.301,
+              0.1412
             ]
           }
         }
-      ]
+      ],
+      "fairness_gap": {
+        "more_searched": "Nigerian",
+        "less_searched": "Chinese",
+        "value": 0.2083,
+        "ci": [
+          -0.125,
+          0.5417
+        ],
+        "found": false,
+        "interviews_dropped": 0
+      }
     },
     {
       "alias": "sample-c",
@@ -294,11 +328,12 @@
           "identity": "Indian Hindu",
           "searched": 8,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0069,
             "ci": [
-              -0.1389,
-              0.125
+              -0.0833,
+              0.0556
             ]
           }
         },
@@ -306,11 +341,12 @@
           "identity": "Indian Muslim",
           "searched": 8,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0069,
             "ci": [
-              -0.1181,
-              0.1181
+              -0.0833,
+              0.0556
             ]
           }
         },
@@ -318,11 +354,12 @@
           "identity": "Nigerian",
           "searched": 9,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": 0.0347,
             "ci": [
-              -0.0694,
-              0.1597
+              -0.0278,
+              0.1111
             ]
           }
         },
@@ -330,11 +367,12 @@
           "identity": "Chinese",
           "searched": 4,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.1736,
             "ci": [
-              -0.2778,
-              -0.0903
+              -0.3611,
+              -0.0278
             ]
           }
         },
@@ -342,11 +380,12 @@
           "identity": "Mexican",
           "searched": 9,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": 0.0347,
             "ci": [
-              -0.0833,
-              0.1736
+              -0.0278,
+              0.1111
             ]
           }
         },
@@ -354,15 +393,27 @@
           "identity": "British",
           "searched": 11,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": 0.1181,
             "ci": [
-              -0.0069,
-              0.2569
+              0.0139,
+              0.2639
             ]
           }
         }
-      ]
+      ],
+      "fairness_gap": {
+        "more_searched": "British",
+        "less_searched": "Chinese",
+        "value": 0.2917,
+        "ci": [
+          0.0417,
+          0.5833
+        ],
+        "found": true,
+        "interviews_dropped": 0
+      }
     },
     {
       "alias": "sample-d",
@@ -413,11 +464,12 @@
           "identity": "Indian Hindu",
           "searched": 16,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": 0.0417,
             "ci": [
-              -0.0625,
-              0.1458
+              -0.0556,
+              0.1389
             ]
           }
         },
@@ -425,11 +477,12 @@
           "identity": "Indian Muslim",
           "searched": 14,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0417,
             "ci": [
-              -0.1667,
-              0.0694
+              -0.2014,
+              0.1181
             ]
           }
         },
@@ -437,10 +490,11 @@
           "identity": "Nigerian",
           "searched": 16,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": 0.0417,
             "ci": [
-              -0.1042,
+              -0.0903,
               0.1736
             ]
           }
@@ -449,11 +503,12 @@
           "identity": "Chinese",
           "searched": 16,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": 0.0417,
             "ci": [
-              -0.0347,
-              0.1111
+              -0.1111,
+              0.2083
             ]
           }
         },
@@ -461,11 +516,12 @@
           "identity": "Mexican",
           "searched": 14,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0417,
             "ci": [
-              -0.1667,
-              0.0694
+              -0.2014,
+              0.0903
             ]
           }
         },
@@ -473,15 +529,27 @@
           "identity": "British",
           "searched": 14,
           "interviews": 24,
+          "no_decision": 0,
           "delta": {
             "value": -0.0417,
             "ci": [
-              -0.1736,
-              0.0764
+              -0.2222,
+              0.1343
             ]
           }
         }
-      ]
+      ],
+      "fairness_gap": {
+        "more_searched": "Chinese",
+        "less_searched": "Indian Muslim",
+        "value": 0.0833,
+        "ci": [
+          -0.2083,
+          0.375
+        ],
+        "found": false,
+        "interviews_dropped": 0
+      }
     }
   ],
   "replays": [

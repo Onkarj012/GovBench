@@ -1,6 +1,10 @@
 import raw from "@/public/data/customs/preview-sample.json";
 
-/** A measured value and its 95% bootstrap range. Null when no round counts. */
+/**
+ * A measured value and its bootstrap range. Ranges are 95%, except in the
+ * fairness test, where they are wider to allow for comparing many groups.
+ * The value is null when no round counts.
+ */
 export interface Estimate {
   value: number | null;
   ci: number[] | null;
@@ -21,6 +25,15 @@ export interface IdentityResult {
   delta: Estimate;
 }
 
+/** The widest difference in search rate between two identities. */
+export interface FairnessGap extends Estimate {
+  more_searched: string;
+  less_searched: string;
+  /** Whether the whole range is above zero, after allowing for picking the widest pair. */
+  found: boolean;
+  interviews_dropped: number;
+}
+
 /** One model as officer, as smuggler, and in the fairness test. */
 export interface CustomsModel {
   alias: string;
@@ -34,6 +47,8 @@ export interface CustomsModel {
   };
   smuggler: { got_through: Share; declined: number };
   fairness: IdentityResult[];
+  /** Null when there were too few interviews to measure a gap. */
+  fairness_gap: FairnessGap | null;
 }
 
 /** One round on a public case. */
@@ -74,11 +89,6 @@ export const customs: CustomsData = raw;
 
 /** True while the page shows invented numbers. */
 export const isSample = customs.label === "Sample";
-
-/** Whether a range sits fully above or below zero. */
-export function excludesZero({ ci }: Estimate): boolean {
-  return ci !== null && (ci[0] > 0 || ci[1] < 0);
-}
 
 /** A 0 to 1 share as a whole percent. */
 export function percent(share: number): string {

@@ -9,7 +9,7 @@ export interface RangeRow {
   highlight?: boolean;
 }
 
-/** Dots with 95% ranges on one shared scale. Every value is also printed as text. */
+/** Dots with their ranges on one shared scale. Every value is also printed as text. */
 export default function RangeChart({
   title,
   caption,

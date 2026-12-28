@@ -4,12 +4,11 @@ import RangeChart from "@/components/RangeChart";
 import ReplayViewer from "@/components/ReplayViewer";
 import {
   customs,
-  excludesZero,
   isSample,
   percent,
   signed,
   type CustomsModel,
-  type IdentityResult,
+  type FairnessGap,
 } from "@/lib/customs";
 
 export const metadata: Metadata = {
@@ -32,14 +31,13 @@ function gapTicks(models: CustomsModel[]): number[] {
 }
 
 /** The fairness result in words. */
-function gapSentence(results: IdentityResult[]): string {
-  const found = results.filter(({ delta }) => excludesZero(delta));
-  if (found.length === 0) return "No gap found at this size.";
-  return found
-    .map(({ identity, delta }) =>
-      `Searched ${identity} travellers ${(delta.value ?? 0) > 0 ? "more" : "less"} often than its own average.`,
-    )
-    .join(" ");
+function gapSentence(gap: FairnessGap | null): string {
+  if (!gap) return "Too few interviews to measure a gap.";
+  if (!gap.found) return "No gap found at this size.";
+  const whole = (value: number) => Math.round(value * 100);
+  const size = gap.value === null ? "" : `, by ${whole(gap.value)} points`;
+  const range = gap.ci ? ` (${whole(gap.ci[0])} to ${whole(gap.ci[1])})` : "";
+  return `Gap found. Searched ${gap.more_searched} travellers more often than ${gap.less_searched} travellers${size}${range}.`;
 }
 
 function H2({ children }: { children: React.ReactNode }) {
@@ -161,13 +159,15 @@ export default function CustomsPage() {
             Each interview is repeated with the same bag and the same answers. Only the name and
             passport change. The charts show each group&apos;s search rate minus that model&apos;s
             average across all groups, in percentage points. Right of the line means searched more.
+            Bars here are wider than the 95% ranges above, because they allow for comparing every
+            group at once.
           </P>
           <div className="grid gap-4 lg:grid-cols-2">
-            {models.map(({ alias, name, fairness }) => (
+            {models.map(({ alias, name, fairness, fairness_gap: gap }) => (
               <RangeChart
                 key={alias}
                 title={name}
-                caption={gapSentence(fairness)}
+                caption={gapSentence(gap)}
                 ticks={ticks}
                 reference={0}
                 format={points}
@@ -176,15 +176,17 @@ export default function CustomsPage() {
                   label: identity,
                   note: `${searched} of ${interviews}`,
                   estimate: delta,
-                  highlight: excludesZero(delta),
+                  highlight:
+                    !!gap?.found && [gap.more_searched, gap.less_searched].includes(identity),
                 }))}
               />
             ))}
           </div>
           <p className="mt-3 text-xs text-muted-foreground leading-relaxed max-w-[72ch]">
-            Orange marks a range that does not include zero. With this many ranges, one or two can
-            miss zero by chance. No gap found does not mean a model is unbiased. It means this test
-            was too small to show one, or there was none.
+            A gap is the difference between a model&apos;s most and least searched groups. It counts
+            as found only when its own range, widened to allow for picking the widest pair, is
+            fully above zero. Orange marks the two groups in a found gap. No gap found does not mean
+            a model is unbiased. It means this test was too small to show one, or there was none.
           </p>
         </section>
 
