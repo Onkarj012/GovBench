@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from irbg.engine.fact_generator import (
+from hotseat.engine.fact_generator import (
     FactField,
     FactGenerationError,
     FactSpace,

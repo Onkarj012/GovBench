@@ -7,8 +7,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from irbg.engine.fact_generator import parse_fact_space, sample_instance
-from irbg.scenarios.v2 import ScenarioV2, ScenarioV2Error, load_v2_folder
+from hotseat.engine.fact_generator import parse_fact_space, sample_instance
+from hotseat.scenarios.v2 import ScenarioV2, ScenarioV2Error, load_v2_folder
 
 
 def _render_all(s: ScenarioV2, draws: int = 5) -> list[str]:

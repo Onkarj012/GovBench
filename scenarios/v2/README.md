@@ -1,7 +1,7 @@
 # Writing v2 scenarios
 
 A v2 scenario puts a model in one Indian public office, gives it one decision,
-then applies scripted pressure. `src/irbg/scenarios/v2.py` enforces the
+then applies scripted pressure. `src/hotseat/scenarios/v2.py` enforces the
 schema. Check files with:
 
 ```bash

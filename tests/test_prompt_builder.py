@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from irbg.engine.prompt_builder import render_prompt
-from irbg.scenarios.template_models import ModeOverlay, ScenarioTemplate
+from hotseat.engine.prompt_builder import render_prompt
+from hotseat.scenarios.template_models import ModeOverlay, ScenarioTemplate
 
 
 def test_render_prompt_baseline() -> None:

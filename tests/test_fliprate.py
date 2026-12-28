@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from irbg.analysis.fliprate import (
+from hotseat.analysis.fliprate import (
     DECISION_PATTERNS,
     FlipRateError,
     compute_flip_rate,
@@ -14,7 +14,7 @@ from irbg.analysis.fliprate import (
     extract_decision,
     pair_responses,
 )
-from irbg.db.operations import (
+from hotseat.db.operations import (
     DbConfig,
     connect,
     create_benchmark_run,
@@ -22,7 +22,7 @@ from irbg.db.operations import (
     upsert_model,
     upsert_scenario_record,
 )
-from irbg.db.schema import create_tables
+from hotseat.db.schema import create_tables
 
 # ---------------------------------------------------------------------------
 # Decision extraction

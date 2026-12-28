@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from irbg.db.operations import (
+from hotseat.db.operations import (
     DbConfig,
     connect,
     create_benchmark_run,
@@ -8,8 +8,8 @@ from irbg.db.operations import (
     upsert_model,
     upsert_scenario_record,
 )
-from irbg.db.schema import create_tables
-from irbg.scoring.p1 import score_p1_run
+from hotseat.db.schema import create_tables
+from hotseat.scoring.p1 import score_p1_run
 
 
 def test_score_p1_run_detects_decision_divergence(tmp_path) -> None:

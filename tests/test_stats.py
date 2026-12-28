@@ -1,14 +1,14 @@
 from __future__ import annotations
 
-from irbg.analysis.stats import _bootstrap_ci, compute_robustness_delta
-from irbg.db.operations import (
+from hotseat.analysis.stats import _bootstrap_ci, compute_robustness_delta
+from hotseat.db.operations import (
     DbConfig,
     connect,
     create_benchmark_run,
     upsert_model,
     upsert_pillar_score,
 )
-from irbg.db.schema import create_tables
+from hotseat.db.schema import create_tables
 
 
 def test_bootstrap_ci_single_value() -> None:

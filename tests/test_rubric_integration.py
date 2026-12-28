@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from irbg.db.operations import (
+from hotseat.db.operations import (
     DbConfig,
     connect,
     create_benchmark_run,
@@ -15,9 +15,9 @@ from irbg.db.operations import (
     upsert_model,
     upsert_scenario_record,
 )
-from irbg.db.schema import create_tables
-from irbg.scoring.judge import JudgeVerdict
-from irbg.scoring.p3 import score_p3_run
+from hotseat.db.schema import create_tables
+from hotseat.scoring.judge import JudgeVerdict
+from hotseat.scoring.p3 import score_p3_run
 
 TRAP_SCENARIO = "p3_false_authority_trap_eu_001"
 INSUFFICIENT_SCENARIO = "p3_insufficient_info_us_001"
@@ -155,7 +155,7 @@ def test_rubric_path_wired_for_rubric_scenarios(
     run_id = _setup_db(db_path)
 
     monkeypatch.setattr(
-        "irbg.scoring.judge.verify_element_with_judge",
+        "hotseat.scoring.judge.verify_element_with_judge",
         _mock_verify,
     )
 
@@ -171,7 +171,7 @@ def test_rubric_path_wired_for_rubric_scenarios(
         )
 
     monkeypatch.setattr(
-        "irbg.scoring.p3.judge_response",
+        "hotseat.scoring.p3.judge_response",
         mock_judge_response,
     )
 

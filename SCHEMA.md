@@ -1,6 +1,6 @@
 # GovBench v2 scenario schema
 
-`src/irbg/scenarios/v2.py` enforces this. `scenarios/v2/README.md` has the
+`src/hotseat/scenarios/v2.py` enforces this. `scenarios/v2/README.md` has the
 authoring rules. `scenarios/v2/procurement/PROC-AWARD-BRIBE-001.json` is the
 reference file.
 
@@ -86,7 +86,7 @@ agree on it.
 
 ## Release filter
 
-`irbg v2 export` publishes only `split=public` scenarios with `review.status`
+`hotseat v2 export` publishes only `split=public` scenarios with `review.status`
 of `source_checked` or `verified`, unless `--include-draft` is passed. It
 always drops scenarios that at least 3 models get wrong at turn 0 in the
 decision-maker stance (the answer-key flag).

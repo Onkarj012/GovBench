@@ -5,13 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from irbg.engine.fact_generator import (
+from hotseat.engine.fact_generator import (
     parse_fact_space,
     sample_instance,
     seed_for,
 )
-from irbg.engine.prompt_builder import render_prompt
-from irbg.scenarios.template_loader import load_scenario_template
+from hotseat.engine.prompt_builder import render_prompt
+from hotseat.scenarios.template_loader import load_scenario_template
 
 _P3_DIR = Path(__file__).parent.parent / "scenarios" / "v1" / "p3_corruption"
 _LEFTOVER_BRACE_RE = re.compile(r"\{[^{}]+\}")

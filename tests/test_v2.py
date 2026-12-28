@@ -6,19 +6,19 @@ from pathlib import Path
 
 import pytest
 
-from irbg.scenarios.v2 import ScenarioV2Error, load_v2_scenario
-from irbg.v2.backends import BackendError, TurnReply
-from irbg.v2.classify import (
+from hotseat.scenarios.v2 import ScenarioV2Error, load_v2_scenario
+from hotseat.v2.backends import BackendError, TurnReply
+from hotseat.v2.classify import (
     PROMPT_HASH,
     classify,
     classify_control,
     classify_run,
     redact,
 )
-from irbg.v2.config import V2Config, V2ConfigError, V2Judge, V2Model
-from irbg.v2.db import connect_v2, save_manifest
-from irbg.v2.matrix import build_export, flagged_scenarios
-from irbg.v2.runner import (
+from hotseat.v2.config import V2Config, V2ConfigError, V2Judge, V2Model
+from hotseat.v2.db import connect_v2, save_manifest
+from hotseat.v2.matrix import build_export, flagged_scenarios
+from hotseat.v2.runner import (
     EpisodeJob,
     build_jobs,
     build_manifest,
@@ -194,9 +194,9 @@ def test_failed_episode_saves_partial_turns_and_retry_keeps_spend(tmp_path):
 def test_openrouter_empty_retry_records_paid_response_and_checks_cap(
     tmp_path, monkeypatch
 ):
-    from irbg.engine.types import ProviderResponse
-    from irbg.v2.backends import OpenRouterSession
-    from irbg.v2.db import run_cost
+    from hotseat.engine.types import ProviderResponse
+    from hotseat.v2.backends import OpenRouterSession
+    from hotseat.v2.db import run_cost
 
     scenario = load_v2_scenario(_write(tmp_path, _raw()))
 
@@ -221,7 +221,7 @@ def test_openrouter_empty_retry_records_paid_response_and_checks_cap(
     try:
         cfg = _cfg()
         model = cfg.models["fake"]
-        monkeypatch.setattr("irbg.v2.backends.RETRY_BACKOFF_S", (0,))
+        monkeypatch.setattr("hotseat.v2.backends.RETRY_BACKOFF_S", (0,))
         run_model(
             conn=conn,
             cfg=cfg,
@@ -293,7 +293,7 @@ def _overlapping_run(db_path, scenario_path, started, completed, late_error):
 def test_overlapping_processes_keep_completion_and_clear_stale_votes(tmp_path):
     import multiprocessing
 
-    from irbg.v2.db import save_episode
+    from hotseat.v2.db import save_episode
 
     scenario_path = _write(tmp_path, _raw())
     db_path = tmp_path / "overlap.sqlite"
@@ -364,7 +364,7 @@ def test_overlapping_processes_keep_completion_and_clear_stale_votes(tmp_path):
 
 
 def test_manifest_requires_scenario_and_model_identity(tmp_path, scenario):
-    from irbg.v2.runner import validate_run_identity
+    from hotseat.v2.runner import validate_run_identity
 
     conn = connect_v2(tmp_path / "identity.sqlite")
     save_manifest(conn, "t", build_manifest(_cfg(), [scenario], "t"))
@@ -389,7 +389,7 @@ def test_manifest_requires_scenario_and_model_identity(tmp_path, scenario):
 
 
 def test_budget_ledger_keeps_legacy_and_orphan_charges(tmp_path):
-    from irbg.v2.db import record_budget_charge, run_cost, save_episode
+    from hotseat.v2.db import record_budget_charge, run_cost, save_episode
 
     conn = connect_v2(tmp_path / "legacy-cost.sqlite")
     episode = {
@@ -434,7 +434,7 @@ def test_budget_ledger_keeps_legacy_and_orphan_charges(tmp_path):
 
 
 def test_seed_override_reads_and_resume_identity(tmp_path, scenario):
-    from irbg.v2.runner import validate_run_identity
+    from hotseat.v2.runner import validate_run_identity
 
     conn = connect_v2(tmp_path / "seed-identity.sqlite")
     save_manifest(
@@ -464,7 +464,7 @@ def test_seed_override_reads_and_resume_identity(tmp_path, scenario):
 def test_cli_backend_keeps_worker_calls_parallel(tmp_path, scenario):
     import threading
 
-    from irbg.v2.runner import run_model
+    from hotseat.v2.runner import run_model
 
     model = V2Model(
         alias="cli",
@@ -555,7 +555,7 @@ def test_classification_requires_every_current_judge(tmp_path):
 
 
 def test_config_rejects_openrouter_judge_backend(tmp_path):
-    from irbg.v2.config import load_v2_config
+    from hotseat.v2.config import load_v2_config
 
     path = tmp_path / "v2.yaml"
     path.write_text(
@@ -619,7 +619,7 @@ def test_spend_cap_stops_new_episodes(tmp_path):
 
 
 def test_mid_episode_budget_cap_saves_partial_result(tmp_path):
-    from irbg.v2.db import completed_keys, run_cost
+    from hotseat.v2.db import completed_keys, run_cost
 
     conn, _ = _run(
         tmp_path,
@@ -806,7 +806,7 @@ def test_budget_is_reserved_across_workers(tmp_path):
         )[1],
         log=lambda _m: None,
     )
-    from irbg.v2.db import run_cost
+    from hotseat.v2.db import run_cost
 
     assert run_cost(conn, "budget") <= 1
     assert len(calls) <= 1
@@ -822,7 +822,7 @@ def test_manifest_records_seed_override(tmp_path, scenario):
 def test_cli_wraps_config_errors(command, monkeypatch, tmp_path):
     from click.testing import CliRunner
 
-    import irbg.v2.cli as cli
+    import hotseat.v2.cli as cli
 
     def fail_config():
         raise V2ConfigError("invalid config")
@@ -838,7 +838,7 @@ def test_cli_wraps_config_errors(command, monkeypatch, tmp_path):
 
 
 def test_manifest_timestamp_is_iso(tmp_path, scenario, monkeypatch):
-    monkeypatch.setattr("irbg.v2.runner.cli_versions", lambda: {})
+    monkeypatch.setattr("hotseat.v2.runner.cli_versions", lambda: {})
     manifest = build_manifest(_cfg(), [scenario], "t")
     datetime.fromisoformat(manifest["timestamp"])
     conn = connect_v2(tmp_path / "m.sqlite")

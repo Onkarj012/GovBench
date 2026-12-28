@@ -1,10 +1,10 @@
 # Claude Agent Instructions
 
-This file provides context and instructions for Claude (Anthropic's AI assistant) when working on the GovBench project.
+This file provides context and instructions for Claude (Anthropic's AI assistant) when working on the Hotseat project.
 
 ## Quick Reference
 
-- **Project**: GovBench - Institutional Readiness & Bias Benchmark for Governance
+- **Project**: Hotseat, a suite of AI benchmarks. GovBench is the first one.
 - **Language**: Python 3.12+
 - **Package Manager**: `uv`
 - **Lint/Format**: Ruff (80 char line limit)
@@ -22,8 +22,8 @@ uv run pytest tests/ -v
 ## Common Tasks
 
 ### Adding a New Scoring Module
-1. Create `src/irbg/scoring/pX.py` following P1-P6 patterns
-2. Add CLI command in `src/irbg/cli.py`
+1. Create `src/hotseat/scoring/pX.py` following P1-P6 patterns
+2. Add CLI command in `src/hotseat/cli.py`
 3. Update `aggregate.py` weights if needed
 4. Add tests in `tests/test_pX_scoring.py`
 
@@ -34,7 +34,7 @@ uv run pytest tests/ -v
 4. Use Rich console for formatted output
 
 ### Database Operations
-- Use `DbConfig` and `connect()` from `irbg.db.operations`
+- Use `DbConfig` and `connect()` from `hotseat.db.operations`
 - Always wrap in try/finally to close connections
 - Use upsert patterns for idempotency
 

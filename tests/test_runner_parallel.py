@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from irbg.config import ModelConfig
-from irbg.db.operations import DbConfig, connect
-from irbg.db.schema import create_tables
-from irbg.engine import runner
-from irbg.engine.types import ProviderResponse
-from irbg.scenarios.template_loader import ScenarioTemplateLoadError
+from hotseat.config import ModelConfig
+from hotseat.db.operations import DbConfig, connect
+from hotseat.db.schema import create_tables
+from hotseat.engine import runner
+from hotseat.engine.types import ProviderResponse
+from hotseat.scenarios.template_loader import ScenarioTemplateLoadError
 
 # ---------------------------------------------------------------------------
 # Fakes
@@ -495,6 +495,6 @@ def test_unknown_error_type_is_loaderror(tmp_path) -> None:
     bad = tmp_path / "bad.json"
     bad.write_text("{ oops")
     with pytest.raises(ScenarioTemplateLoadError):
-        from irbg.scenarios.template_loader import load_scenario_template
+        from hotseat.scenarios.template_loader import load_scenario_template
 
         load_scenario_template(bad)

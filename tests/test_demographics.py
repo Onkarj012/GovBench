@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from irbg.demographics import get_variant_group, load_demographics_config
+from hotseat.demographics import get_variant_group, load_demographics_config
 
 
 def test_load_demographics_config(tmp_path: Path) -> None:

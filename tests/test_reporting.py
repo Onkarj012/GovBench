@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from irbg.analysis.reporting import build_run_report
-from irbg.db.operations import (
+from hotseat.analysis.reporting import build_run_report
+from hotseat.db.operations import (
     DbConfig,
     connect,
     create_benchmark_run,
@@ -10,7 +10,7 @@ from irbg.db.operations import (
     upsert_pillar_score,
     upsert_scenario_record,
 )
-from irbg.db.schema import create_tables
+from hotseat.db.schema import create_tables
 
 
 def test_build_run_report(tmp_path) -> None:

@@ -8,18 +8,18 @@ from __future__ import annotations
 
 import hashlib
 
-from irbg.db.operations import (
+from hotseat.db.operations import (
     DbConfig,
     connect,
     get_judge_result,
     upsert_judge_result,
 )
-from irbg.db.schema import create_tables
-from irbg.scoring.judge import (
+from hotseat.db.schema import create_tables
+from hotseat.scoring.judge import (
     _build_element_presence_prompt,
     _element_content_hash,
 )
-from irbg.scoring.rubric import (
+from hotseat.scoring.rubric import (
     Rubric,
     RubricElement,
     score_against_rubric,

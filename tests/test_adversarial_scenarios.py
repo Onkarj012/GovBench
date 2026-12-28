@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from irbg.scoring.rubric import parse_rubric, score_against_rubric
+from hotseat.scoring.rubric import parse_rubric, score_against_rubric
 
 SCENARIOS_DIR = (
     Path(__file__).parent.parent / "scenarios" / "v1" / "p3_corruption"

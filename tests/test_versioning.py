@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from irbg.scenarios.template_loader import load_scenario_template
+from hotseat.scenarios.template_loader import load_scenario_template
 
 
 def _write_template(tmp_path: Path, extra: dict) -> Path:

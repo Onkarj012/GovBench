@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from irbg.config import get_model_config, load_models_config
+from hotseat.config import get_model_config, load_models_config
 
 
 def test_load_models_config(tmp_path: Path) -> None:
