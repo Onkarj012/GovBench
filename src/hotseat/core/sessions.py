@@ -5,12 +5,14 @@ import os
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
 
+from hotseat.core.models import Model
 from hotseat.engine.provider import OpenRouterClient
 from hotseat.engine.types import ChatMessage, ProviderResponse
 
@@ -41,6 +43,9 @@ class Session(Protocol):
     def close(self) -> None:
         """Release any resources held by the session."""
         ...
+
+
+SessionFactory = Callable[[Model, str], Session]
 
 
 def _with_retries(fn, what: str):
@@ -315,3 +320,29 @@ def cli_versions() -> dict[str, str]:
         except (OSError, subprocess.TimeoutExpired) as exc:
             versions[name] = f"unavailable: {exc}"
     return versions
+
+
+def default_session_factory() -> SessionFactory:
+    """Session factory that shares one OpenRouter client across threads."""
+    client_box: dict[str, object] = {}
+    lock = threading.Lock()
+
+    def make(model: Model, system: str) -> Session:
+        if model.backend == "codex":
+            return CodexSession(model_id=model.model_id, system=system)
+        if model.backend == "claude_code":
+            return ClaudeCodeSession(model_id=model.model_id, system=system)
+        with lock:
+            if "c" not in client_box:
+                client_box["c"] = openrouter_client_from_env()
+        return OpenRouterSession(
+            client=client_box["c"],  # type: ignore[arg-type]
+            model_id=model.model_id,
+            system=system,
+            max_tokens=model.max_tokens,
+            temperature=model.temperature,
+            price_input=model.price_input,
+            price_output=model.price_output,
+        )
+
+    return make

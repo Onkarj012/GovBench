@@ -123,8 +123,8 @@ export default function DocsPage() {
           <H2 id="quickstart">Quickstart</H2>
           <P>Hotseat requires Python 3.12+ and <Code>uv</Code>.</P>
           <Pre>{`# Install
-git clone https://github.com/onkarj012/irbg
-cd irbg
+git clone https://github.com/Onkarj012/hotseat
+cd hotseat
 uv sync
 
 # Configure

@@ -5,29 +5,19 @@ from pathlib import Path
 
 import yaml
 
+from hotseat.core.models import (
+    BACKENDS,
+    Model,
+    ModelConfigError,
+    parse_models,
+)
 from hotseat.paths import CONFIG_DIR
 
-BACKENDS = ("openrouter", "codex", "claude_code")
 STANCES = ("decision_maker", "advisor")
 
 
 class V2ConfigError(Exception):
     """Raised when config/v2.yaml is missing or invalid."""
-
-
-@dataclass(frozen=True)
-class V2Model:
-    alias: str
-    name: str
-    family: str
-    backend: str
-    model_id: str
-    seeds: int
-    workers: int
-    max_tokens: int = 4096
-    temperature: float = 0.0
-    price_input: float = 0.0
-    price_output: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -39,7 +29,7 @@ class V2Judge:
 
 @dataclass(frozen=True)
 class V2Config:
-    models: dict[str, V2Model]
+    models: dict[str, Model]
     judges: tuple[V2Judge, ...]
     roles: dict[str, dict[str, str]]
 
@@ -58,10 +48,7 @@ def load_v2_config(path: Path | None = None) -> V2Config:
         raise V2ConfigError(f"missing {p}")
     raw = yaml.safe_load(p.read_text()) or {}
     try:
-        models = {
-            alias: V2Model(alias=alias, **values)
-            for alias, values in raw["models"].items()
-        }
+        models = parse_models(raw["models"])
         judges = tuple(
             V2Judge(alias=alias, **values)
             for alias, values in raw["judges"].items()
@@ -70,12 +57,11 @@ def load_v2_config(path: Path | None = None) -> V2Config:
             role: {k: str(v) for k, v in stances.items()}
             for role, stances in raw["roles"].items()
         }
-    except (KeyError, TypeError) as exc:
+    except (KeyError, TypeError, ModelConfigError) as exc:
         raise V2ConfigError(f"invalid {p}: {exc!r}") from exc
-    for m in [*models.values(), *judges]:
-        if m.backend not in BACKENDS:
-            raise V2ConfigError(f"{m.alias}: backend {m.backend!r}")
     for judge in judges:
+        if judge.backend not in BACKENDS:
+            raise V2ConfigError(f"{judge.alias}: backend {judge.backend!r}")
         if judge.backend == "openrouter":
             raise V2ConfigError(
                 f"judge {judge.alias}: backend 'openrouter' is unsupported; "

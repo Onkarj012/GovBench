@@ -5,7 +5,7 @@ const NAV = [
   { href: "/methodology",  label: "Methodology" },
   { href: "/blog",         label: "Blog"        },
   { href: "/docs",         label: "Docs"        },
-  { href: "https://github.com/onkarj012/irbg", label: "GitHub", external: true },
+  { href: "https://github.com/Onkarj012/hotseat", label: "GitHub", external: true },
 ];
 
 export default function Nav({ active }: { active?: string }) {

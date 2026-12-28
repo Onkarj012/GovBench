@@ -221,8 +221,10 @@ graphify-out/cache/
 plans/
 issues/
 
-# generated reports and outputs
+# generated reports and outputs (saved runs can contain hidden cases)
 reports/
+outputs/*
+!outputs/graphify/
 
 # chat session files
 .chat.json

@@ -8,13 +8,13 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from hotseat.scenarios.v2 import ScenarioV2
-from hotseat.v2.backends import (
+from hotseat.core.sessions import (
     BackendError,
     ClaudeCodeSession,
     CodexSession,
     Session,
 )
+from hotseat.scenarios.v2 import ScenarioV2
 from hotseat.v2.config import V2Judge
 from hotseat.v2.db import now_iso
 

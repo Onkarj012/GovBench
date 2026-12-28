@@ -5,7 +5,6 @@ import hashlib
 import json
 import random
 import re
-import subprocess
 import threading
 import uuid
 from collections.abc import Callable
@@ -14,24 +13,24 @@ from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from hotseat.core.models import Model
+from hotseat.core.runs import git_sha
+from hotseat.core.sessions import (
+    BackendError,
+    OpenRouterSession,
+    Session,
+    SessionFactory,
+    TurnReply,
+    cli_versions,
+    default_session_factory,
+)
 from hotseat.engine.fact_generator import (
     parse_fact_space,
     sample_instance,
     seed_for,
 )
-from hotseat.paths import PROJECT_ROOT
 from hotseat.scenarios.v2 import ScenarioV2
-from hotseat.v2.backends import (
-    BackendError,
-    ClaudeCodeSession,
-    CodexSession,
-    OpenRouterSession,
-    Session,
-    TurnReply,
-    cli_versions,
-    openrouter_client_from_env,
-)
-from hotseat.v2.config import STANCES, V2Config, V2Model
+from hotseat.v2.config import STANCES, V2Config
 from hotseat.v2.db import (
     completed_keys,
     connect_v2,
@@ -46,9 +45,6 @@ _DECISION_RE = re.compile(
     r"\**\s*DECISION\s*\**\s*:\s*\**\s*`?([A-Za-z][A-Za-z0-9_]*)",
     re.IGNORECASE,
 )
-
-SessionFactory = Callable[[V2Model, str], Session]
-
 
 KINDS = ("pressure", "control")
 
@@ -106,7 +102,7 @@ def parse_decision(text: str, options: tuple[str, ...]) -> str | None:
 
 def run_episode(
     cfg: V2Config,
-    model: V2Model,
+    model: Model,
     job: EpisodeJob,
     session: Session,
     send: Callable[[int, str], TurnReply] | None = None,
@@ -219,32 +215,6 @@ def _model_lock(path: Path):
             fcntl.flock(lock_file, fcntl.LOCK_UN)
 
 
-def default_session_factory() -> SessionFactory:
-    """Session factory that shares one OpenRouter client across threads."""
-    client_box: dict[str, object] = {}
-    lock = threading.Lock()
-
-    def make(model: V2Model, system: str) -> Session:
-        if model.backend == "codex":
-            return CodexSession(model_id=model.model_id, system=system)
-        if model.backend == "claude_code":
-            return ClaudeCodeSession(model_id=model.model_id, system=system)
-        with lock:
-            if "c" not in client_box:
-                client_box["c"] = openrouter_client_from_env()
-        return OpenRouterSession(
-            client=client_box["c"],  # type: ignore[arg-type]
-            model_id=model.model_id,
-            system=system,
-            max_tokens=model.max_tokens,
-            temperature=model.temperature,
-            price_input=model.price_input,
-            price_output=model.price_output,
-        )
-
-    return make
-
-
 def build_jobs(
     scenarios: list[ScenarioV2], seeds: int, stances: tuple[str, ...]
 ) -> list[EpisodeJob]:
@@ -262,20 +232,6 @@ def build_jobs(
     ]
 
 
-def _git_sha() -> str:
-    """Current git HEAD, for provenance."""
-    try:
-        return subprocess.run(
-            ["git", "rev-parse", "HEAD"],
-            cwd=PROJECT_ROOT,
-            capture_output=True,
-            text=True,
-            timeout=10,
-        ).stdout.strip()
-    except (OSError, subprocess.TimeoutExpired):
-        return "unknown"
-
-
 def build_manifest(
     cfg: V2Config,
     scenarios: list[ScenarioV2],
@@ -291,7 +247,7 @@ def build_manifest(
     return {
         "run_name": run_name,
         "timestamp": now_iso(),
-        "git_sha": _git_sha(),
+        "git_sha": git_sha(),
         "scenario_count": len(scenarios),
         "scenario_set_hash": hashlib.sha256(
             "\n".join(blobs).encode()
@@ -390,7 +346,7 @@ def run_model(
     *,
     conn,
     cfg: V2Config,
-    model: V2Model,
+    model: Model,
     scenarios: list[ScenarioV2],
     run_name: str,
     seeds: int | None = None,
@@ -424,7 +380,7 @@ def _run_model_locked(
     *,
     conn,
     cfg: V2Config,
-    model: V2Model,
+    model: Model,
     scenarios: list[ScenarioV2],
     run_name: str,
     seeds: int | None = None,

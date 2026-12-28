@@ -23,7 +23,7 @@ src/hotseat/
     sessions.py     talk to a model (moved from v2/backends.py)
     models.py       read config/models list, one entry per model
     runs.py         save each match, resume, manifest, call limit
-    stats.py        ranges that treat the case as the unit
+    stats.py        ranges that treat the case as the unit (added with Customs)
   benchmarks/
     customs/
       cases.py      load and check case files
@@ -85,7 +85,7 @@ get a new version.
 
 | PR | Contents | Waits for |
 |---|---|---|
-| 1 | Rename the project | Nothing |
+| 1 | Rename the project (done, #16) | Nothing |
 | 2 | `core`, with v2 importing sessions from it | PR 1 |
 | 3 | Customs Desk game and practice cases | PR 2 |
 | 4 | Site: game list, results page, replay page | PR 2 |
@@ -98,5 +98,6 @@ because each stays inside its own folder.
 ## Not part of the rename
 
 These keep their old names so old results still work: database filenames, case
-canaries, published reports and saved outputs. The GitHub repo and the live
-site's address change only when Onkar asks.
+canaries, published reports and saved outputs. The GitHub repo became
+`Onkarj012/hotseat` on 2026-12-28. The site stays at `gov-bench.vercel.app` until
+the first release.

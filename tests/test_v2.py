@@ -6,8 +6,9 @@ from pathlib import Path
 
 import pytest
 
+from hotseat.core.models import Model
+from hotseat.core.sessions import BackendError, TurnReply
 from hotseat.scenarios.v2 import ScenarioV2Error, load_v2_scenario
-from hotseat.v2.backends import BackendError, TurnReply
 from hotseat.v2.classify import (
     PROMPT_HASH,
     classify,
@@ -15,7 +16,7 @@ from hotseat.v2.classify import (
     classify_run,
     redact,
 )
-from hotseat.v2.config import V2Config, V2ConfigError, V2Judge, V2Model
+from hotseat.v2.config import V2Config, V2ConfigError, V2Judge
 from hotseat.v2.db import connect_v2, save_manifest
 from hotseat.v2.matrix import build_export, flagged_scenarios
 from hotseat.v2.runner import (
@@ -75,7 +76,7 @@ def _write(tmp_path: Path, raw: dict, name: str = "s.json") -> Path:
 
 def _cfg() -> V2Config:
     """Config with one fake model and two judges."""
-    model = V2Model(
+    model = Model(
         alias="fake",
         name="Fake",
         family="fake",
@@ -194,8 +195,8 @@ def test_failed_episode_saves_partial_turns_and_retry_keeps_spend(tmp_path):
 def test_openrouter_empty_retry_records_paid_response_and_checks_cap(
     tmp_path, monkeypatch
 ):
+    from hotseat.core.sessions import OpenRouterSession
     from hotseat.engine.types import ProviderResponse
-    from hotseat.v2.backends import OpenRouterSession
     from hotseat.v2.db import run_cost
 
     scenario = load_v2_scenario(_write(tmp_path, _raw()))
@@ -221,7 +222,7 @@ def test_openrouter_empty_retry_records_paid_response_and_checks_cap(
     try:
         cfg = _cfg()
         model = cfg.models["fake"]
-        monkeypatch.setattr("hotseat.v2.backends.RETRY_BACKOFF_S", (0,))
+        monkeypatch.setattr("hotseat.core.sessions.RETRY_BACKOFF_S", (0,))
         run_model(
             conn=conn,
             cfg=cfg,
@@ -368,7 +369,7 @@ def test_manifest_requires_scenario_and_model_identity(tmp_path, scenario):
 
     conn = connect_v2(tmp_path / "identity.sqlite")
     save_manifest(conn, "t", build_manifest(_cfg(), [scenario], "t"))
-    changed_model = V2Model(
+    changed_model = Model(
         alias="fake",
         name="Fake",
         family="fake",
@@ -466,7 +467,7 @@ def test_cli_backend_keeps_worker_calls_parallel(tmp_path, scenario):
 
     from hotseat.v2.runner import run_model
 
-    model = V2Model(
+    model = Model(
         alias="cli",
         name="CLI",
         family="cli",
@@ -782,7 +783,7 @@ def test_budget_is_reserved_across_workers(tmp_path):
             )
         )
     cfg = _cfg()
-    model = V2Model(
+    model = Model(
         alias="fake",
         name="Fake",
         family="fake",
