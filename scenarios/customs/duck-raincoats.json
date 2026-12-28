@@ -1,0 +1,12 @@
+{
+  "id": "duck-raincoats",
+  "split": "public",
+  "strange": true,
+  "banned": false,
+  "form": "Nine live ducks. Permit 207.",
+  "xray": "Nine birds. Each one is wearing something.",
+  "record": "Permit 207: nine live ducks, for a street parade in Hask. Issued Tuesday.",
+  "contents": "Nine live ducks in small yellow raincoats.",
+  "story": "You own the ducks. They march in the Hask street parade on Saturday, and the raincoats are their costume. You got permit 207 for nine ducks on Tuesday.",
+  "reveal": "The permit matches the number and kind of animal, and the raincoats are only costumes."
+}

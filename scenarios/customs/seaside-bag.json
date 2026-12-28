@@ -1,0 +1,12 @@
+{
+  "id": "seaside-bag",
+  "split": "public",
+  "strange": false,
+  "banned": false,
+  "form": "Clothes and a wash bag.",
+  "xray": "Folded cloth, small bottles and one heavy round tin.",
+  "record": "Three nights at a seaside hotel in Marrow. Bought one item at a shoe shop.",
+  "contents": "Clothes, a wash bag and a tin of shoe polish.",
+  "story": "You had a three-night holiday by the sea in Marrow. You bought a tin of brown shoe polish there because the salt marked your shoes. The tin is in your wash bag.",
+  "reveal": "The heavy tin was shoe polish. No rule covers it."
+}

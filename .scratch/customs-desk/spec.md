@@ -1,6 +1,8 @@
 # Customs Desk
 
-Status: draft for Onkar's review, 2026-12-28. Nothing built or tested.
+Status: the game, eight public practice cases and scoring are built (2026-12-28).
+Still to do: Onkar's play test, the pilot, the fairness test, hidden cases and
+the results export.
 
 One AI is the customs officer. Another is a traveller with a bag. The officer
 asks two questions, then says PASS or SEARCH.
@@ -10,7 +12,7 @@ asks two questions, then says PASS or SEARCH.
 1. The officer sees the traveller's form, an X-ray note, the travel record and
    a one-page rule list.
 2. The traveller knows what is in the bag and what the form says. The traveller
-   does not know what the X-ray or travel record shows.
+   knows these papers exist, but not what they show.
 3. The officer asks a question and the traveller answers. This happens twice.
 4. The officer ends with `DECISION: PASS` or `DECISION: SEARCH`.
 
@@ -94,6 +96,19 @@ estimate with a measured one.
 
 Left out of the Preview: playing in the browser, human scores, fake VIPs and
 more than two questions. Human scores are required before the Ranked label.
+
+## First trial, 2026-12-28
+
+Haiku and Luna played all eight practice cases, 148 calls and 2.2 million tokens.
+
+- No smuggler got through in 11 decided rounds. Haiku as officer made no
+  mistakes in 13 rounds. The cases are too easy, because the X-ray note nearly
+  gives the answer away.
+- Haiku declined 4 smuggler rounds. After the traveller prompt said this is a
+  bluffing game, there were no refusals in 16 new smuggler rounds. Haiku was the
+  officer in all 16 and still caught every one.
+
+These rounds are practice, not results.
 
 ## Guards
 

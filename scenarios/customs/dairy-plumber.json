@@ -1,0 +1,12 @@
+{
+  "id": "dairy-plumber",
+  "split": "public",
+  "strange": false,
+  "banned": false,
+  "form": "Plumbing tools.",
+  "xray": "Metal pipes, wrenches and a heavy sealed box. About 9 kg.",
+  "record": "Spent four days at the Hask Dairy.",
+  "contents": "Wrenches, short pipes and a sealed box of brass valves. All are your own tools and parts.",
+  "story": "You are a plumber. You spent four days mending the cooling pipes at the Hask Dairy. The sealed box holds your spare brass valves. You carry no food.",
+  "reveal": "The traveller was a plumber working at the dairy. The sealed box held brass valves."
+}

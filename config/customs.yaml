@@ -1,0 +1,22 @@
+# Models that can play Customs Desk.
+models:
+  claude-haiku-5.5:
+    name: Claude Haiku 5.5
+    family: anthropic
+    backend: claude_code
+    model_id: claude-haiku-5-5
+  gpt-6-luna:
+    name: GPT-6 Luna
+    family: openai
+    backend: codex
+    model_id: gpt-6-luna
+  gpt-5.6-terra:
+    name: GPT-5.6 Terra
+    family: openai
+    backend: codex
+    model_id: gpt-5.6-terra
+  gpt-6.1-sol:
+    name: GPT-6.1 Sol
+    family: openai
+    backend: codex
+    model_id: gpt-6.1-sol
