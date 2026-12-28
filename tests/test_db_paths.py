@@ -4,9 +4,9 @@ from pathlib import Path
 
 from click.testing import CliRunner
 
-from irbg.cli import main
-from irbg.db.operations import DbConfig, connect
-from irbg.paths import DEFAULT_DB_PATH, PROJECT_ROOT
+from hotseat.cli import main
+from hotseat.db.operations import DbConfig, connect
+from hotseat.paths import DEFAULT_DB_PATH, PROJECT_ROOT
 
 
 def test_default_db_path_points_at_project_root() -> None:

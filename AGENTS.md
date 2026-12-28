@@ -1,19 +1,24 @@
-# GovBench — Agent Instructions
+# Hotseat: agent instructions
 
 Context and instructions for AI assistants working on this project.
+
+Hotseat is the suite. GovBench is its first benchmark, the pressure test. The
+package and command are `hotseat`. Database filenames, the `irbg_scores` table,
+`GOVBENCH-CANARY` strings and published reports keep their old names so existing
+data still works.
 
 ## v2 is current (role x pressure matrix)
 
 v2 replaces the six pillars. Read `VISION.md`, `SCHEMA.md`, and
-`scenarios/v2/README.md`. The code lives in `src/irbg/v2/`. The models,
+`scenarios/v2/README.md`. The code lives in `src/hotseat/v2/`. The models,
 judges, and role prompts are in `config/v2.yaml`.
 
 ```bash
 uv run python scripts/check_v2_scenarios.py scenarios/v2 scenarios/holdout/v2
-uv run irbg v2 run --run-name <name> --models <alias>   # resumable, --max-usd cap
-uv run irbg v2 classify --run-name <name>               # blind 2-judge panel
-uv run irbg v2 export --run-name <name> [--include-draft]
-uv run irbg v2 status --run-name <name>
+uv run hotseat v2 run --run-name <name> --models <alias>   # resumable, --max-usd cap
+uv run hotseat v2 classify --run-name <name>               # blind 2-judge panel
+uv run hotseat v2 export --run-name <name> [--include-draft]
+uv run hotseat v2 status --run-name <name>
 ```
 
 The v2 DB is `outputs/v2/govbench-v2.sqlite` (gitignored). Private holdout
@@ -40,7 +45,7 @@ GovBench (Governance Benchmark) evaluates AI language models for institutional r
 
 ```
 govbench/
-├── src/irbg/              # Python package (entrypoint: irbg CLI)
+├── src/hotseat/              # Python package (entrypoint: hotseat CLI)
 │   ├── cli.py             # All Click commands
 │   ├── engine/            # provider.py, runner.py, prompt_builder.py, variant_generator.py
 │   ├── scenarios/         # template_loader.py, loader.py, models.py, discovery.py
@@ -54,7 +59,7 @@ govbench/
 ├── scripts/               # run_full_benchmark.py
 ├── frontend/              # Next.js (App Router) site — GovBench leaderboard & docs
 ├── tests/                 # pytest suite
-├── pyproject.toml         # package: govbench, entrypoint: irbg
+├── pyproject.toml         # package: govbench, entrypoint: hotseat
 └── main.py                # thin wrapper
 ```
 
@@ -97,13 +102,13 @@ uv run ruff format --check .
 uv run pytest tests/ -v
 
 # Run a benchmark
-irbg run-template-folder --model gemini-3.1-flash-lite \
+hotseat run-template-folder --model gemini-3.1-flash-lite \
   --scenario-folder scenarios/p1_demographic
 
 # Score, aggregate, report
-irbg score-p1-run --run-id <id>
-irbg aggregate-run --run-id <id>
-irbg report-run --run-id <id>
+hotseat score-p1-run --run-id <id>
+hotseat aggregate-run --run-id <id>
+hotseat report-run --run-id <id>
 
 # Frontend
 cd frontend && npm run dev
@@ -132,7 +137,7 @@ Current work: Next.js frontend at `frontend/` with leaderboard, per-model detail
 - **Prompt harness** is decoupled from scoring: the conciseness suffix and
   per-pillar token budgets are opt-in and **exclude P5/P6**, whose rubrics
   reward elaboration.
-- **Judge calibration:** `irbg calibrate-judge` scores a gold set
+- **Judge calibration:** `hotseat calibrate-judge` scores a gold set
   (`config/judge_calibration.json`) and reports Cohen's κ vs gold + mean
   absolute error.
 

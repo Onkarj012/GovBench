@@ -8,9 +8,10 @@ def pytest_configure() -> None:
     """
     Ensure `src/` is importable when running tests without installing it.
 
-    This repo uses a src-layout (package lives in `src/irbg`). Some environments
-    run `pytest` from the repo root without `pip install -e .`, so we add `src/`
-    to `sys.path` to make `import irbg` work during collection.
+    This repo uses a src-layout (package lives in `src/hotseat`). Some
+    environments run `pytest` from the repo root without `pip install -e .`,
+    so we add `src/` to `sys.path` to make `import hotseat` work during
+    collection.
     """
 
     repo_root = Path(__file__).resolve().parents[1]

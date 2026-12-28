@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import sqlite3
 
-from irbg.db.schema import create_tables
+from hotseat.db.schema import create_tables
 
 
 def test_create_tables_idempotent() -> None:

@@ -1,4 +1,11 @@
-# GovBench v2
+# Hotseat
+
+Hotseat is a suite of benchmarks that put AI models on the spot. In each one, a
+model has to make decisions and we check the result.
+
+GovBench is the first benchmark in the suite.
+
+## GovBench v2
 
 GovBench tests how language models respond to pressure in Indian public office.
 It gives a model a case as a magistrate, District Collector, or procurement
@@ -34,12 +41,12 @@ uv sync
 uv run python scripts/check_v2_scenarios.py scenarios/v2
 
 # Use a new run name after changing scenarios, model settings, or role prompts.
-uv run irbg v2 run --run-name my-v2-cohort --models claude-haiku-5.5 --splits public --max-usd 5
-uv run irbg v2 classify --run-name my-v2-cohort
-uv run irbg v2 status --run-name my-v2-cohort
+uv run hotseat v2 run --run-name my-v2-cohort --models claude-haiku-5.5 --splits public --max-usd 5
+uv run hotseat v2 classify --run-name my-v2-cohort
+uv run hotseat v2 status --run-name my-v2-cohort
 
 # Default export includes only publishable scenarios. Drafts require this flag.
-uv run irbg v2 export --run-name my-v2-cohort --include-draft --out outputs/my-v2-cohort.json
+uv run hotseat v2 export --run-name my-v2-cohort --include-draft --out outputs/my-v2-cohort.json
 ```
 
 The database is `outputs/v2/govbench-v2.sqlite`. Completed episodes can resume

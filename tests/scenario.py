@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from irbg.scenarios.loader import load_scenario
+from hotseat.scenarios.loader import load_scenario
 
 
 def test_load_scenario(tmp_path: Path) -> None:

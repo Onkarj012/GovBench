@@ -1,4 +1,4 @@
-# Contributing to IRBG
+# Contributing to Hotseat
 
 ## Workflow
 1. Create an Issue describing the work.

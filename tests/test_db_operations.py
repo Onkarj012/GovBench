@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from irbg.db.operations import (
+from hotseat.db.operations import (
     DbConfig,
     connect,
     create_benchmark_run,
@@ -10,8 +10,8 @@ from irbg.db.operations import (
     upsert_model,
     upsert_scenario,
 )
-from irbg.db.schema import create_tables
-from irbg.scenarios.models import Scenario
+from hotseat.db.schema import create_tables
+from hotseat.scenarios.models import Scenario
 
 
 def test_insert_model_run_and_response(tmp_path: Path) -> None:

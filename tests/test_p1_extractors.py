@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from irbg.scoring.p1 import extract_decision
+from hotseat.scoring.p1 import extract_decision
 
 
 @pytest.mark.parametrize(

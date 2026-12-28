@@ -5,8 +5,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from irbg.scoring import judge
-from irbg.scoring.quorum import InsufficientQuorumError
+from hotseat.scoring import judge
+from hotseat.scoring.quorum import InsufficientQuorumError
 
 
 @dataclass(frozen=True)

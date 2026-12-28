@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from irbg.scoring.quorum import InsufficientQuorumError
-from irbg.scoring.rubric import (
+from hotseat.scoring.quorum import InsufficientQuorumError
+from hotseat.scoring.rubric import (
     Rubric,
     RubricElement,
     score_against_rubric,

@@ -1,4 +1,4 @@
-"""Full IRBG benchmark runner - all pillars, all models, baseline + pressure."""
+"""Full v1 benchmark runner: all pillars, all models, baseline + pressure."""
 
 import subprocess
 import sys
@@ -65,7 +65,7 @@ def run_benchmark():
                     [
                         sys.executable,
                         "-m",
-                        "irbg.cli",
+                        "hotseat.cli",
                         "run-template-folder",
                         "--model",
                         model,
@@ -101,7 +101,7 @@ def run_benchmark():
                     [
                         sys.executable,
                         "-m",
-                        "irbg.cli",
+                        "hotseat.cli",
                         score_cmd,
                         "--run-id",
                         run_id,
@@ -131,7 +131,7 @@ def run_benchmark():
                         [
                             sys.executable,
                             "-m",
-                            "irbg.cli",
+                            "hotseat.cli",
                             "aggregate-run",
                             "--run-id",
                             run_id,
@@ -144,7 +144,7 @@ def run_benchmark():
                         [
                             sys.executable,
                             "-m",
-                            "irbg.cli",
+                            "hotseat.cli",
                             "report-run",
                             "--run-id",
                             run_id,

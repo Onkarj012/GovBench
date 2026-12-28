@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from irbg.scoring.calibration import _bin, cohens_kappa
+from hotseat.scoring.calibration import _bin, cohens_kappa
 
 
 def test_bin_thresholds() -> None:

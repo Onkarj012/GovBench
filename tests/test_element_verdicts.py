@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from irbg.db.operations import (
+from hotseat.db.operations import (
     DbConfig,
     connect,
     get_element_pass_matrix,
     insert_element_verdict,
     now_utc_iso,
 )
-from irbg.db.schema import create_tables
+from hotseat.db.schema import create_tables
 
 
 def test_insert_and_retrieve_verdict(tmp_path: Path) -> None:

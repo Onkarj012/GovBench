@@ -4,13 +4,13 @@ from pathlib import Path
 
 import pytest
 
-from irbg.engine.variant_generator import (
+from hotseat.engine.variant_generator import (
     VariantGenerationError,
     generate_procedural_prompts,
     generate_prompts_for_template,
     generate_single_prompt_for_variant,
 )
-from irbg.scenarios.template_models import ScenarioTemplate
+from hotseat.scenarios.template_models import ScenarioTemplate
 
 
 def test_generate_single_prompt_for_variant(tmp_path: Path) -> None:

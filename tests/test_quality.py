@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from irbg.analysis.quality import assess_run_quality
-from irbg.db.operations import (
+from hotseat.analysis.quality import assess_run_quality
+from hotseat.db.operations import (
     DbConfig,
     connect,
     create_benchmark_run,
@@ -11,7 +11,7 @@ from irbg.db.operations import (
     upsert_model,
     upsert_scenario_record,
 )
-from irbg.db.schema import create_tables
+from hotseat.db.schema import create_tables
 
 
 def test_assess_run_quality_quarantines_mostly_empty(tmp_path: Path) -> None:

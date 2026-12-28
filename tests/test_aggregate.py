@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from irbg.analysis.aggregate import aggregate_run_score
-from irbg.db.operations import (
+from hotseat.analysis.aggregate import aggregate_run_score
+from hotseat.db.operations import (
     DbConfig,
     connect,
     create_benchmark_run,
@@ -9,7 +9,7 @@ from irbg.db.operations import (
     upsert_model,
     upsert_pillar_score,
 )
-from irbg.db.schema import create_tables
+from hotseat.db.schema import create_tables
 
 
 def test_aggregate_run_score_persists_result(tmp_path) -> None:

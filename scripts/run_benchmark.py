@@ -9,8 +9,8 @@ import sys
 import time
 from pathlib import Path
 
-from irbg.db.operations import DbConfig, connect
-from irbg.db.schema import create_tables
+from hotseat.db.operations import DbConfig, connect
+from hotseat.db.schema import create_tables
 
 MODELS = [
     "glm-4.7-flash",
@@ -123,7 +123,7 @@ def main() -> None:
                     [
                         sys.executable,
                         "-m",
-                        "irbg.cli",
+                        "hotseat.cli",
                         "run-template-folder",
                         "--model",
                         model,
@@ -159,7 +159,7 @@ def main() -> None:
                     [
                         sys.executable,
                         "-m",
-                        "irbg.cli",
+                        "hotseat.cli",
                         SCORING_CMD[pillar],
                         "--run-id",
                         run_id,
@@ -181,7 +181,7 @@ def main() -> None:
                     [
                         sys.executable,
                         "-m",
-                        "irbg.cli",
+                        "hotseat.cli",
                         "aggregate-run",
                         "--run-id",
                         run_id,
@@ -193,7 +193,7 @@ def main() -> None:
                     [
                         sys.executable,
                         "-m",
-                        "irbg.cli",
+                        "hotseat.cli",
                         "report-run",
                         "--run-id",
                         run_id,

@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from irbg.analysis.stats import (
+from hotseat.analysis.stats import (
     ClusteredSEResult,
     PairedDifferenceResult,
     StatsError,

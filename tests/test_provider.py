@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import httpx
 
-from irbg.engine.provider import OpenRouterClient
-from irbg.engine.types import ChatMessage
+from hotseat.engine.provider import OpenRouterClient
+from hotseat.engine.types import ChatMessage
 
 
 def test_openrouter_client_chat_success() -> None:

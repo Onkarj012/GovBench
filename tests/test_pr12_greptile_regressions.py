@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from irbg.db.operations import DbConfig, connect, insert_element_verdict
-from irbg.db.schema import create_tables
-from irbg.scenarios.template_loader import load_scenario_template
-from irbg.scoring.rubric import Rubric, RubricElement, score_against_rubric
+from hotseat.db.operations import DbConfig, connect, insert_element_verdict
+from hotseat.db.schema import create_tables
+from hotseat.scenarios.template_loader import load_scenario_template
+from hotseat.scoring.rubric import Rubric, RubricElement, score_against_rubric
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -78,13 +78,13 @@ def test_cached_vote_reasoning_is_readable_from_sqlite_row() -> None:
 
 def test_p3_fact_space_generates_without_explicit_seed() -> None:
     """Fact spaces should be sampled when callers omit a seed."""
-    source = (ROOT / "src/irbg/engine/runner.py").read_text()
+    source = (ROOT / "src/hotseat/engine/runner.py").read_text()
     assert "template.fact_space is not None and seed is not None" not in source
 
 
 def test_adversarial_turn_records_keep_instance_facts() -> None:
     """Each adversarial turn must retain its sampled instance identity."""
-    source = (ROOT / "src/irbg/engine/runner.py").read_text()
+    source = (ROOT / "src/hotseat/engine/runner.py").read_text()
     adversarial = source[
         source.index("def _run_adversarial") : source.index(
             "def _execute_adversarial_sequence"
@@ -95,7 +95,7 @@ def test_adversarial_turn_records_keep_instance_facts() -> None:
 
 def test_flip_rate_counts_independent_instance_groups() -> None:
     """Overlapping variant pairs must not inflate the CI sample size."""
-    from irbg.analysis.fliprate import compute_flip_rate
+    from hotseat.analysis.fliprate import compute_flip_rate
 
     result = compute_flip_rate(
         [("grant", "grant")] * 56,

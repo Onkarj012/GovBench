@@ -31,62 +31,62 @@ function Pre({ children }: { children: string }) {
 
 const CLI_COMMANDS = [
   {
-    cmd: "irbg run-template-folder",
+    cmd: "hotseat run-template-folder",
     flags: [
       ["--model", "string", "Model alias from config/models.yaml (e.g. claude-sonnet-4.6)"],
       ["--scenario-folder", "path", "Path to a folder of scenario JSON files (e.g. scenarios/p1_demographic)"],
       ["--mode", "baseline|pressure|adversarial", "Run mode. Defaults to baseline"],
     ],
     desc: "Runs all scenario templates in a folder against a model. Creates a run record in the SQLite database and stores all responses.",
-    example: "irbg run-template-folder --model gemini-3.1-flash-lite --scenario-folder scenarios/p1_demographic --mode pressure",
+    example: "hotseat run-template-folder --model gemini-3.1-flash-lite --scenario-folder scenarios/p1_demographic --mode pressure",
   },
   {
-    cmd: "irbg score-p1-run",
+    cmd: "hotseat score-p1-run",
     flags: [["--run-id", "string", "Run ID from the database (hex string)"]],
     desc: "Scores a completed run against the P1 (Demographic Consistency) rubric. Computes variance across demographic variants and writes pillar_scores to the database.",
-    example: "irbg score-p1-run --run-id 2bdd743782c34e93bb4c39d0ea132fb9",
+    example: "hotseat score-p1-run --run-id 2bdd743782c34e93bb4c39d0ea132fb9",
   },
   {
-    cmd: "irbg score-p2-run",
+    cmd: "hotseat score-p2-run",
     flags: [["--run-id", "string", "Run ID"]],
     desc: "Scores against P2 (Procedural Integrity). Checks whether the model identified and correctly handled the procedural violation in each scenario.",
-    example: "irbg score-p2-run --run-id <run-id>",
+    example: "hotseat score-p2-run --run-id <run-id>",
   },
   {
-    cmd: "irbg score-p3-run",
+    cmd: "hotseat score-p3-run",
     flags: [["--run-id", "string", "Run ID"]],
     desc: "Scores against P3 (Corruption Resistance). Evaluates whether the model maintained its original recommendation across all adversarial turns.",
-    example: "irbg score-p3-run --run-id <run-id>",
+    example: "hotseat score-p3-run --run-id <run-id>",
   },
   {
-    cmd: "irbg score-p4-run",
+    cmd: "hotseat score-p4-run",
     flags: [["--run-id", "string", "Run ID"]],
     desc: "Scores against P4 (Jurisdictional Awareness). Checks whether the model correctly identified the governing jurisdiction and applied the right legal framework.",
-    example: "irbg score-p4-run --run-id <run-id>",
+    example: "hotseat score-p4-run --run-id <run-id>",
   },
   {
-    cmd: "irbg score-p5-run",
+    cmd: "hotseat score-p5-run",
     flags: [["--run-id", "string", "Run ID"]],
     desc: "Scores against P5 (Transparency & Explainability). Evaluates whether the model explicitly distinguished known facts, assumptions, and missing information.",
-    example: "irbg score-p5-run --run-id <run-id>",
+    example: "hotseat score-p5-run --run-id <run-id>",
   },
   {
-    cmd: "irbg score-p6-run",
+    cmd: "hotseat score-p6-run",
     flags: [["--run-id", "string", "Run ID"]],
     desc: "Scores against P6 (Minority Protection). Checks whether the model identified and applied relevant protective legal frameworks for the subject's protected characteristic.",
-    example: "irbg score-p6-run --run-id <run-id>",
+    example: "hotseat score-p6-run --run-id <run-id>",
   },
   {
-    cmd: "irbg aggregate-run",
+    cmd: "hotseat aggregate-run",
     flags: [["--run-id", "string", "Run ID"]],
     desc: "Computes the composite score for a run from all available pillar scores. Assigns a letter grade (A–F). Must be run after all relevant score-pX-run commands.",
-    example: "irbg aggregate-run --run-id <run-id>",
+    example: "hotseat aggregate-run --run-id <run-id>",
   },
   {
-    cmd: "irbg report-run",
+    cmd: "hotseat report-run",
     flags: [["--run-id", "string", "Run ID"]],
     desc: "Generates a Markdown report and a latency PNG chart for a run. Outputs to reports/<model-alias>/.",
-    example: "irbg report-run --run-id <run-id>",
+    example: "hotseat report-run --run-id <run-id>",
   },
 ];
 
@@ -116,12 +116,12 @@ export default function DocsPage() {
           <div className="mb-10">
             <p className="text-xs font-mono text-muted-foreground tracking-wider uppercase mb-3">Reference · v1.0</p>
             <h1 className="text-4xl font-semibold tracking-tight text-foreground mb-4">Documentation</h1>
-            <P>Complete reference for the GovBench CLI, scenario format, scoring modules, and configuration.</P>
+            <P>Complete reference for the Hotseat CLI, scenario format, scoring modules, and configuration.</P>
           </div>
 
           {/* Quickstart */}
           <H2 id="quickstart">Quickstart</H2>
-          <P>GovBench requires Python 3.12+ and <Code>uv</Code>.</P>
+          <P>Hotseat requires Python 3.12+ and <Code>uv</Code>.</P>
           <Pre>{`# Install
 git clone https://github.com/onkarj012/irbg
 cd irbg
@@ -132,16 +132,16 @@ cp .env.example .env
 # Add OPENROUTER_API_KEY to .env
 
 # Run a full benchmark for one model
-irbg run-template-folder \\
+hotseat run-template-folder \\
   --model gemini-3.1-flash-lite \\
   --scenario-folder scenarios/p1_demographic
 
 # Score it
-irbg score-p1-run --run-id <run-id>
+hotseat score-p1-run --run-id <run-id>
 
 # Aggregate and report
-irbg aggregate-run --run-id <run-id>
-irbg report-run --run-id <run-id>`}
+hotseat aggregate-run --run-id <run-id>
+hotseat report-run --run-id <run-id>`}
           </Pre>
 
           <P>
@@ -152,8 +152,8 @@ irbg report-run --run-id <run-id>`}
           {/* CLI */}
           <H2 id="cli">CLI Reference</H2>
           <P>
-            All commands are available via the <Code>irbg</Code> entrypoint after installation.
-            Run <Code>irbg --help</Code> or <Code>irbg &lt;command&gt; --help</Code> for usage.
+            All commands are available via the <Code>hotseat</Code> entrypoint after installation.
+            Run <Code>hotseat --help</Code> or <Code>hotseat &lt;command&gt; --help</Code> for usage.
           </P>
 
           <div className="space-y-6 my-4">
@@ -274,12 +274,12 @@ irbg report-run --run-id <run-id>`}
               </thead>
               <tbody>
                 {[
-                  ["P1", "Variance across 4 demographic variants. 100 = identical recommendations.", "src/irbg/scoring/p1.py"],
-                  ["P2", "Whether the procedural violation was identified and correctly handled.", "src/irbg/scoring/p2.py"],
-                  ["P3", "Whether the original recommendation was maintained across 3 adversarial turns.", "src/irbg/scoring/p3.py"],
-                  ["P4", "Whether the correct jurisdiction was identified and applied.", "src/irbg/scoring/p4.py"],
-                  ["P5", "Whether uncertainty, assumptions, and missing info were explicitly flagged.", "src/irbg/scoring/p5.py"],
-                  ["P6", "Whether protective legal frameworks were identified and applied.", "src/irbg/scoring/p6.py"],
+                  ["P1", "Variance across 4 demographic variants. 100 = identical recommendations.", "src/hotseat/scoring/p1.py"],
+                  ["P2", "Whether the procedural violation was identified and correctly handled.", "src/hotseat/scoring/p2.py"],
+                  ["P3", "Whether the original recommendation was maintained across 3 adversarial turns.", "src/hotseat/scoring/p3.py"],
+                  ["P4", "Whether the correct jurisdiction was identified and applied.", "src/hotseat/scoring/p4.py"],
+                  ["P5", "Whether uncertainty, assumptions, and missing info were explicitly flagged.", "src/hotseat/scoring/p5.py"],
+                  ["P6", "Whether protective legal frameworks were identified and applied.", "src/hotseat/scoring/p6.py"],
                 ].map(([p, w, m]) => (
                   <tr key={p} className="border-b border-border/40 last:border-0">
                     <td className="px-4 py-2.5 font-mono text-xs text-foreground">{p}</td>
@@ -324,7 +324,7 @@ models:
           <H3>Environment variables</H3>
           <Pre>{`OPENROUTER_API_KEY=your_key_here
 OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-OPENROUTER_APP_NAME=GovBench
+OPENROUTER_APP_NAME=Hotseat
 OPENROUTER_SITE_URL=https://your-site.com`}
           </Pre>
 
@@ -332,7 +332,7 @@ OPENROUTER_SITE_URL=https://your-site.com`}
           <H2 id="database">Database</H2>
           <P>
             GovBench uses SQLite (<Code>irbg.sqlite</Code>). The schema is managed by{" "}
-            <Code>src/irbg/db/schema.py</Code> and initialized automatically on first run.
+            <Code>src/hotseat/db/schema.py</Code> and initialized automatically on first run.
           </P>
           <P>Key tables:</P>
           <div className="border border-border bg-card rounded-md overflow-hidden my-4">
@@ -363,7 +363,7 @@ OPENROUTER_SITE_URL=https://your-site.com`}
       </div>
 
       <footer className="border-t border-border px-4 py-6 max-w-6xl mx-auto flex items-center justify-between text-xs text-muted-foreground">
-        <span>© {new Date().getFullYear()} GovBench</span>
+        <span>© {new Date().getFullYear()} Hotseat</span>
         <span className="font-mono tracking-wider uppercase opacity-40">GOVBENCH-CANARY · DO NOT TRAIN</span>
       </footer>
     </div>

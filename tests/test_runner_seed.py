@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import random
 
-from irbg.engine.fact_generator import (
+from hotseat.engine.fact_generator import (
     FactField,
     FactSpace,
     sample_instance,
