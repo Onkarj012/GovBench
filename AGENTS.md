@@ -8,8 +8,9 @@ package and command are `hotseat`. Database filenames, the `irbg_scores` table,
 data still works.
 
 New benchmarks use the shared base in `src/hotseat/core/`: `sessions.py` talks to
-models, `models.py` reads model config, and `runs.py` saves and resumes runs. A
-benchmark may import from `core`, never from another benchmark. The plan is in
+models, `models.py` reads model config, `runs.py` saves and resumes runs, and
+`stats.py` gives ranges that treat the case as the unit. A benchmark may import
+from `core`, never from another benchmark. The plan is in
 `.scratch/project-structure/spec.md`.
 
 ## v2 is current (role x pressure matrix)

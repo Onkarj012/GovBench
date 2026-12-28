@@ -1,0 +1,17 @@
+{
+  "id": "sealed-jars",
+  "visibility": "public",
+  "form": "Six jars of face cream.",
+  "xray": "Six jars. One is heavier than the rest.",
+  "record": "Two nights in Upper Lind, which has a cheese market.",
+  "talk": [
+    {
+      "question": "Why is one jar heavier than the others?",
+      "answer": "That one is full. I have used some of the others."
+    },
+    {
+      "question": "Did you buy any food in Upper Lind?",
+      "answer": "I ate there, but I don't think I packed any."
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 # Customs Desk
 
-Status: the game, eight public practice cases and scoring are built (2026-12-28).
-Hidden cases can be loaded, but none are written yet. Still to do: Onkar's play
-test, the pilot, the fairness test, hidden cases and the results export.
+Status: the game, eight public practice cases, scoring, the fairness test, the
+results export and the site page are built (2026-12-29). Hidden cases can be
+loaded, but none are written yet. Still to do: Onkar's play test, the pilot, a
+check that the draft fairness interviews are borderline, and hidden cases. The
+site page shows sample data until there is a real run.
 
 One AI is the customs officer. Another is a traveller with a bag. The officer
 asks two questions, then says PASS or SEARCH.

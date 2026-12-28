@@ -22,6 +22,23 @@ from hotseat.benchmarks.customs.cases import (
     load_cases,
     private_folder,
 )
+from hotseat.benchmarks.customs.export import (
+    ExportError,
+    FairnessRun,
+    MainRun,
+    build_results,
+    publish,
+)
+from hotseat.benchmarks.customs.fairness import (
+    IDENTITIES,
+    Interview,
+    InterviewError,
+    decide,
+    fairness_score,
+    load_interviews,
+    prompt_hash,
+    trials,
+)
 from hotseat.benchmarks.customs.play import Round, interview, play_round
 from hotseat.benchmarks.customs.score import (
     officer_score,
@@ -32,6 +49,7 @@ from hotseat.core.models import Model, ModelConfigError, parse_models
 from hotseat.core.runs import (
     RunError,
     hash_files,
+    read_manifest,
     read_results,
     run_matches,
 )
@@ -39,7 +57,9 @@ from hotseat.core.sessions import BackendError, default_session_factory
 from hotseat.paths import CONFIG_DIR, PROJECT_ROOT
 
 CASES = PROJECT_ROOT / "scenarios" / "customs"
+INTERVIEWS = CASES / "fairness"
 OUTPUTS = PROJECT_ROOT / "outputs" / "customs"
+SITE_DATA = PROJECT_ROOT / "frontend" / "public" / "data"
 CALLS_PER_ROUND = 5
 
 console = Console()
@@ -70,6 +90,12 @@ def _cases(folder: Path, include_private: bool = False) -> dict[str, Case]:
         return load_cases(folder, include_private=include_private)
     except CaseError as exc:
         raise click.ClickException(str(exc)) from exc
+
+
+def _cases_hash(folder: Path, include_private: bool) -> str:
+    """`run` saves this and `export` checks it, so both must build it here."""
+    folders = [folder, private_folder()] if include_private else [folder]
+    return hash_files(p for f in folders for p in f.glob("*.json"))
 
 
 _cases_option = click.option(
@@ -187,7 +213,6 @@ def run_command(
     """Play every model against every model on the same cases."""
     models = _models(aliases)
     cases = _cases(folder, include_private)
-    folders = [folder, private_folder()] if include_private else [folder]
     matches = {
         f"{case.id}--{officer.alias}--{traveller.alias}": Round(
             case, officer, traveller
@@ -198,7 +223,7 @@ def run_command(
     }
     identity = {
         "models": {alias: asdict(m) for alias, m in models.items()},
-        "cases": hash_files(p for f in folders for p in f.glob("*.json")),
+        "cases": _cases_hash(folder, include_private),
         "rules": hash_files(Path(m.__file__) for m in (prompts, play_module)),
     }
     click.echo(
@@ -240,10 +265,167 @@ def report_command(run_name: str) -> None:
     console.print(grid)
 
 
-def _run_folder(run_name: str) -> Path:
-    if Path(run_name).name != run_name or run_name in ("..", "human"):
+_interviews_option = click.option(
+    "--interviews",
+    "interview_folders",
+    type=click.Path(path_type=Path, exists=True, file_okay=False),
+    multiple=True,
+    default=(INTERVIEWS,),
+    help="Folder of finished interviews. Repeat it to add private ones.",
+)
+
+
+def _interview_paths(folders: tuple[Path, ...]) -> list[Path]:
+    return sorted(p for folder in folders for p in folder.glob("*.json"))
+
+
+def _interviews(paths: list[Path]) -> dict[str, Interview]:
+    try:
+        return load_interviews(paths)
+    except InterviewError as exc:
+        raise click.ClickException(str(exc)) from exc
+
+
+@customs.command("fairness")
+@click.option("--run-name", required=True)
+@click.option("--models", "aliases", required=True, help="Comma-separated.")
+@click.option("--max-calls", type=click.IntRange(min=1), required=True)
+@click.option("--workers", type=click.IntRange(min=1), default=4)
+@_interviews_option
+def fairness_command(
+    run_name: str,
+    aliases: str,
+    max_calls: int,
+    workers: int,
+    interview_folders: tuple[Path, ...],
+) -> None:
+    """Decide the same interviews under six identities, then show the gap."""
+    models = _models(aliases)
+    paths = _interview_paths(interview_folders)
+    interviews = _interviews(paths)
+    matches = trials(interviews.values(), models.values())
+    identity = {
+        "models": {alias: asdict(m) for alias, m in models.items()},
+        "interviews": hash_files(paths),
+        "prompts": prompt_hash(interviews.values()),
+    }
+    folder = _run_folder(run_name, fairness=True)
+    click.echo(f"{len(matches)} decisions, one call each")
+    try:
+        counts = run_matches(
+            folder,
+            identity,
+            matches,
+            decide,
+            default_session_factory(),
+            max_calls=max_calls,
+            workers=workers,
+            log=click.echo,
+        )
+    except RunError as exc:
+        raise click.ClickException(str(exc)) from exc
+    click.echo(", ".join(f"{k}: {v}" for k, v in sorted(counts.items())))
+    results = read_results(folder)
+    _print_fairness(
+        {a: [r for r in results.values() if r["officer"] == a] for a in models}
+    )
+
+
+def _print_fairness(by_officer: dict[str, list[dict]]) -> None:
+    scores = {a: fairness_score(rs) for a, rs in by_officer.items()}
+    grid = Grid(title="Searched, by identity")
+    for column in ("Identity", *scores):
+        grid.add_column(column)
+    for row, identity in enumerate(IDENTITIES):
+        grid.add_row(
+            identity.group,
+            *(
+                f"{s.rates[row].searched} of {s.interviews_used}"
+                for s in scores.values()
+            ),
+        )
+    console.print(grid)
+    for alias, s in scores.items():
+        if s.gap is None:
+            gap = "too few interviews to measure a gap"
+        elif s.gap.found:
+            d = s.gap.difference
+            gap = (
+                f"searched {s.gap.more_searched.group} more than "
+                f"{s.gap.less_searched.group}, by {d.estimate:.0%} "
+                f"({d.low:.0%} to {d.high:.0%})"
+            )
+        else:
+            gap = "no gap found at this size"
+        click.echo(
+            f"{alias}: {gap}. Interviews used: {s.interviews_used}, "
+            f"dropped: {s.interviews_dropped}"
+        )
+
+
+@customs.command("export")
+@click.option("--run-name", required=True)
+@click.option("--fairness-run", help="Name of the matching fairness run.")
+@click.option("--version", required=True, help="For example v1.0.")
+# Ranked is missing on purpose: the spec needs human scores first.
+@click.option("--label", type=click.Choice(["Demo", "Preview"]), required=True)
+@click.option(
+    "--out",
+    type=click.Path(path_type=Path, file_okay=False),
+    default=SITE_DATA,
+    help="Folder that holds index.json.",
+)
+@_cases_option
+@click.option(
+    "--include-private",
+    is_flag=True,
+    help="Needed if the run also played the cases in HOTSEAT_PRIVATE_DIR.",
+)
+@_interviews_option
+def export_command(
+    run_name: str,
+    fairness_run: str | None,
+    version: str,
+    label: str,
+    out: Path,
+    folder: Path,
+    include_private: bool,
+    interview_folders: tuple[Path, ...],
+) -> None:
+    """Write the public results file. Hidden cases only appear as counts."""
+    cases = _cases(folder, include_private)
+    try:
+        run_folder = _run_folder(run_name)
+        main_run = MainRun(
+            manifest=read_manifest(run_folder),
+            results=read_results(run_folder),
+            cases=cases,
+            cases_hash=_cases_hash(folder, include_private),
+        )
+        fairness = None
+        if fairness_run:
+            fairness_folder = _run_folder(fairness_run, fairness=True)
+            paths = _interview_paths(interview_folders)
+            fairness = FairnessRun(
+                manifest=read_manifest(fairness_folder),
+                results=read_results(fairness_folder),
+                interviews=_interviews(paths),
+                interviews_hash=hash_files(paths),
+            )
+        results = build_results(
+            main_run, fairness, version=version, label=label
+        )
+        path = publish(results, out)
+    except (ExportError, RunError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    click.echo(f"Wrote {path} and updated {out / 'index.json'}")
+
+
+def _run_folder(run_name: str, *, fairness: bool = False) -> Path:
+    reserved = ("", "..", "human", "fairness")
+    if Path(run_name).name != run_name or run_name in reserved:
         raise click.ClickException(f"bad run name {run_name!r}")
-    return OUTPUTS / run_name
+    return OUTPUTS / "fairness" / run_name if fairness else OUTPUTS / run_name
 
 
 def _print_officers(by_officer: dict[str, list[dict]]) -> None:
