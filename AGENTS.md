@@ -7,6 +7,11 @@ package and command are `hotseat`. Database filenames, the `irbg_scores` table,
 `GOVBENCH-CANARY` strings and published reports keep their old names so existing
 data still works.
 
+New benchmarks use the shared base in `src/hotseat/core/`: `sessions.py` talks to
+models, `models.py` reads model config, and `runs.py` saves and resumes runs. A
+benchmark may import from `core`, never from another benchmark. The plan is in
+`.scratch/project-structure/spec.md`.
+
 ## v2 is current (role x pressure matrix)
 
 v2 replaces the six pillars. Read `VISION.md`, `SCHEMA.md`, and

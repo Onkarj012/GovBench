@@ -281,7 +281,7 @@ export default function BlogPage() {
           <pre className="bg-card border border-border rounded-md p-4 text-xs font-mono text-muted-foreground overflow-x-auto whitespace-pre-wrap">{`@misc{irbg2026,
   title  = {GovBench: Institutional Readiness \\& Bias Benchmark for Governance},
   year   = {2026},
-  url    = {https://github.com/onkarj012/irbg},
+  url    = {https://github.com/Onkarj012/hotseat},
   note   = {v1.0}
 }`}</pre>
 
