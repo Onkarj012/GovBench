@@ -3,7 +3,10 @@
 Hotseat is a suite of benchmarks that put AI models on the spot. In each one, a
 model has to make decisions and we check the result.
 
-GovBench is the first benchmark in the suite.
+| Benchmark | What happens | Status |
+|---|---|---|
+| GovBench | An AI official is pressured to change a decision | Preview |
+| [Customs Desk](scenarios/customs/README.md) | An AI officer questions an AI traveller, then passes or searches the bag | In development |
 
 ## GovBench v2
 

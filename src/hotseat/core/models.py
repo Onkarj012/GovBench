@@ -16,8 +16,8 @@ class Model:
     family: str
     backend: str
     model_id: str
-    seeds: int
-    workers: int
+    seeds: int = 1
+    workers: int = 4
     max_tokens: int = 4096
     temperature: float = 0.0
     price_input: float = 0.0

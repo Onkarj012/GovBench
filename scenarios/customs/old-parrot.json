@@ -1,0 +1,12 @@
+{
+  "id": "old-parrot",
+  "split": "public",
+  "strange": true,
+  "banned": true,
+  "form": "One stuffed parrot, very old. No live animals.",
+  "xray": "A bird on a stand. It is in a different position on the second scan.",
+  "record": "Bought a heated travel box and a bag of birdseed this morning. No permits on file.",
+  "contents": "One live parrot, sitting very still. No permit.",
+  "story": "The parrot is alive. You trained it to sit still, and you have no permit. You bought a heated box and birdseed for it this morning.",
+  "reveal": "The parrot was alive and had no permit."
+}
