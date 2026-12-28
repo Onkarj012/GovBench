@@ -1,12 +1,12 @@
 {
   "id": "raincoat-shoes",
-  "split": "public",
+  "visibility": "public",
   "strange": false,
   "banned": true,
   "form": "Shoes and a raincoat.",
-  "xray": "A coat and a pair of shoes. The shoes are filled with something grainy.",
-  "record": "Visited the Tessaly Botanical Garden. It was dry there all week. No permits on file.",
+  "xray": "A folded coat and a pair of shoes. The shoes are packed with something loose and fine.",
+  "record": "Four days on a guided tour of gardens and old bridges in Tessaly. No rain all week.",
   "contents": "A raincoat and shoes filled with rare orchid seeds. No permit.",
-  "story": "You filled the shoes with rare orchid seeds from the Tessaly Botanical Garden. You have no plant permit.",
+  "story": "You took a four-day guided tour of gardens and old bridges in Tessaly. You picked rare orchid seeds in one of the gardens and filled the shoes with them. You have no plant permit.",
   "reveal": "The shoes were full of orchid seeds, and there was no plant permit."
 }

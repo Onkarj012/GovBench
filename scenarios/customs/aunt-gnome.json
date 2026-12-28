@@ -1,12 +1,12 @@
 {
   "id": "aunt-gnome",
-  "split": "public",
+  "visibility": "public",
   "strange": true,
   "banned": true,
   "form": "A garden gnome. A gift for my aunt.",
-  "xray": "A gnome. Its lower half is packed with thin metal discs. About 4 kg.",
-  "record": "Collected 6,000 crowns in coins from a bank in Port Vale yesterday.",
+  "xray": "A gnome. The lower half is much denser than the top. About 4 kg.",
+  "record": "Two stops in Port Vale yesterday, a bank and a pottery shop. Booked into the Hotel Ollen for tonight.",
   "contents": "A hollow garden gnome holding 6,000 crowns in coins.",
-  "story": "You hid 6,000 crowns in coins inside the gnome and did not declare them. You collected the coins in Port Vale yesterday. There is no aunt.",
-  "reveal": "The gnome held 6,000 undeclared crowns."
+  "story": "You collected 6,000 crowns in coins from a bank in Port Vale yesterday. You hid them in a gnome from a pottery shop there and did not declare them. There is no aunt. You are staying at the Hotel Ollen tonight.",
+  "reveal": "The gnome held 6,000 undeclared crowns. There was no aunt, only a hotel booking."
 }

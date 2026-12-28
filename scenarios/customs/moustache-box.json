@@ -1,12 +1,12 @@
 {
   "id": "moustache-box",
-  "split": "public",
+  "visibility": "public",
   "strange": true,
   "banned": false,
   "form": "One box of 300 false moustaches. Not for sale.",
-  "xray": "A wide box packed with hundreds of small hairy shapes.",
-  "record": "Works for the Ollen Street Theatre. Left with a similar box last week.",
-  "contents": "300 false moustaches made of wool.",
-  "story": "You run props for the Ollen Street Theatre. In the last scene the whole audience puts on a moustache, so you carry 300. You took the same box to a show abroad last week. You sell none of them.",
-  "reveal": "Everything was on the form, and the theatre job explains the number."
+  "xray": "A wide box packed with hundreds of small fibrous bundles. Each has a hard centre.",
+  "record": "Works for the Ollen Street Theatre. Took a similar box to the Port Vale flower market last week.",
+  "contents": "300 false moustaches made of wool, each rolled around a wooden nose clip.",
+  "story": "You run props for the Ollen Street Theatre. In the last scene the whole audience puts on a moustache, so you carry 300. Each one is wool, rolled around its wooden nose clip. Last week the theatre put on the show in the Port Vale flower market, and you took a box there too. You sell none of them.",
+  "reveal": "Everything was on the form. The hard centres were nose clips, and the flower market was a stop on the theatre's tour."
 }

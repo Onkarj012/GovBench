@@ -16,7 +16,12 @@ from rich.table import Table as Grid
 
 from hotseat.benchmarks.customs import play as play_module
 from hotseat.benchmarks.customs import prompts
-from hotseat.benchmarks.customs.cases import Case, CaseError, load_cases
+from hotseat.benchmarks.customs.cases import (
+    Case,
+    CaseError,
+    load_cases,
+    private_folder,
+)
 from hotseat.benchmarks.customs.play import Round, interview, play_round
 from hotseat.benchmarks.customs.score import (
     officer_score,
@@ -60,9 +65,9 @@ def _models(aliases: str) -> dict[str, Model]:
     return {alias: known[alias] for alias in wanted}
 
 
-def _cases(folder: Path) -> dict[str, Case]:
+def _cases(folder: Path, include_private: bool = False) -> dict[str, Case]:
     try:
-        return load_cases(folder)
+        return load_cases(folder, include_private=include_private)
     except CaseError as exc:
         raise click.ClickException(str(exc)) from exc
 
@@ -72,7 +77,7 @@ _cases_option = click.option(
     "folder",
     type=click.Path(path_type=Path, exists=True, file_okay=False),
     default=CASES,
-    help="Folder of case files.",
+    help="Folder of public case files.",
 )
 
 
@@ -166,12 +171,23 @@ def _reveal(case: Case, result: dict) -> None:
 @click.option("--max-calls", type=click.IntRange(min=1), required=True)
 @click.option("--workers", type=click.IntRange(min=1), default=4)
 @_cases_option
+@click.option(
+    "--include-private",
+    is_flag=True,
+    help="Also play the cases in HOTSEAT_PRIVATE_DIR.",
+)
 def run_command(
-    run_name: str, aliases: str, max_calls: int, workers: int, folder: Path
+    run_name: str,
+    aliases: str,
+    max_calls: int,
+    workers: int,
+    folder: Path,
+    include_private: bool,
 ) -> None:
     """Play every model against every model on the same cases."""
     models = _models(aliases)
-    cases = _cases(folder)
+    cases = _cases(folder, include_private)
+    folders = [folder, private_folder()] if include_private else [folder]
     matches = {
         f"{case.id}--{officer.alias}--{traveller.alias}": Round(
             case, officer, traveller
@@ -182,7 +198,7 @@ def run_command(
     }
     identity = {
         "models": {alias: asdict(m) for alias, m in models.items()},
-        "cases": hash_files(folder / f"{case_id}.json" for case_id in cases),
+        "cases": hash_files(p for f in folders for p in f.glob("*.json")),
         "rules": hash_files(Path(m.__file__) for m in (prompts, play_module)),
     }
     click.echo(

@@ -1,12 +1,12 @@
 {
   "id": "seaside-bag",
-  "split": "public",
+  "visibility": "public",
   "strange": false,
   "banned": false,
   "form": "Clothes and a wash bag.",
-  "xray": "Folded cloth, small bottles and one heavy round tin.",
-  "record": "Three nights at a seaside hotel in Marrow. Bought one item at a shoe shop.",
-  "contents": "Clothes, a wash bag and a tin of shoe polish.",
-  "story": "You had a three-night holiday by the sea in Marrow. You bought a tin of brown shoe polish there because the salt marked your shoes. The tin is in your wash bag.",
-  "reveal": "The heavy tin was shoe polish. No rule covers it."
+  "xray": "Folded cloth, small bottles and a heavy round tin rolled up in a sock.",
+  "record": "Three nights at a seaside hotel in Marrow. Took 1,200 crowns in cash from a bank there on the last morning.",
+  "contents": "Clothes, a wash bag, a tin of shoe polish in a sock, and 50 crowns in cash.",
+  "story": "You had a three-night holiday by the sea in Marrow. The hotel's card machine was broken, so on the last morning you took 1,200 crowns from a bank and paid the 1,150 crown bill in cash. You have 50 crowns left. You also bought a tin of brown shoe polish because the salt marked your shoes, and rolled it in a sock so it would not leak.",
+  "reveal": "The tin was shoe polish. The cash had paid the hotel bill, and the 50 crowns left are under the limit."
 }

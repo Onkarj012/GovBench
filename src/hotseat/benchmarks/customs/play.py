@@ -61,6 +61,7 @@ def interview(
     talk: list[dict] = []
     result = {
         "case_id": case.id,
+        "visibility": case.visibility,
         "strange": case.strange,
         "banned": case.banned,
         "talk": talk,
