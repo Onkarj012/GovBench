@@ -18,6 +18,7 @@ from hotseat.engine.types import ChatMessage, ProviderResponse
 
 CLAUDE_BIN = shutil.which("claude", path="/opt/homebrew/bin") or "claude"
 CODEX_BIN = shutil.which("codex") or "codex"
+AGY_BIN = os.environ.get("HOTSEAT_AGY_BIN") or shutil.which("agy") or "agy"
 TURN_TIMEOUT_S = 420
 RETRY_BACKOFF_S = (20, 90, 300)
 
@@ -64,11 +65,14 @@ def _with_retries(fn, what: str):
     raise BackendError(f"{what} failed after retries: {last}")
 
 
-def _run(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess:
+def _run(
+    cmd: list[str], cwd: Path, env: dict[str, str] | None = None
+) -> subprocess.CompletedProcess:
     """Run a CLI with no stdin, inside cwd, with a turn timeout."""
     return subprocess.run(
         cmd,
         cwd=cwd,
+        env=env,
         capture_output=True,
         text=True,
         stdin=subprocess.DEVNULL,
@@ -296,6 +300,88 @@ class ClaudeCodeSession:
         shutil.rmtree(self.dir, ignore_errors=True)
 
 
+# A custom agent is the CLI's only way to set a system prompt. The empty lists
+# keep out its own prompt and the user's rules, skills, plugins and MCP servers.
+AGY_AGENT = """---
+name: hotseat
+description: Hotseat player
+mainAgent: true
+subagent: false
+excludeDefaultComponents: true
+inheritMcp: false
+tools: []
+skills: []
+rules: []
+agents: []
+plugins: []
+---
+"""
+
+
+def _agy_env() -> dict[str, str]:
+    env = {**os.environ, "AGY_CLI_DISABLE_AUTO_UPDATE": "1"}
+    # HOTSEAT_AGY_HOME holds a separate CLI sign-in with its own settings.
+    if home := os.environ.get("HOTSEAT_AGY_HOME"):
+        env |= {"HOME": home, "AGY_CLI_FORCE_FILE_TOKEN_STORAGE": "1"}
+    return env
+
+
+@dataclass
+class AntigravitySession:
+    model_id: str
+    system: str
+    conversation_id: str | None = None
+
+    def __post_init__(self) -> None:
+        self.dir = Path(tempfile.mkdtemp(prefix="hotseat-agy-"))
+        agents = self.dir / ".agents" / "agents"
+        agents.mkdir(parents=True)
+        (agents / "hotseat.md").write_text(AGY_AGENT + self.system)
+
+    def send(self, user_text: str) -> TurnReply:
+        """Start an Antigravity conversation or resume it with one turn."""
+
+        def call() -> TurnReply:
+            cmd = [
+                AGY_BIN,
+                "--agent",
+                "hotseat",
+                "--model",
+                self.model_id,
+                "--disable-slash-commands",
+                "--output-format",
+                "json",
+            ]
+            if self.conversation_id:
+                cmd += ["--conversation", self.conversation_id]
+            started = time.perf_counter()
+            out = _run([*cmd, "-p", user_text], self.dir, _agy_env())
+            latency = int((time.perf_counter() - started) * 1000)
+            try:
+                d = json.loads(out.stdout)
+            except json.JSONDecodeError as exc:
+                raise BackendError(
+                    f"agy rc={out.returncode}: {out.stderr[-400:]}"
+                ) from exc
+            text = str(d.get("response") or "")
+            if d.get("status") != "SUCCESS" or not text.strip():
+                raise BackendError(f"agy error: {str(d.get('error'))[:400]}")
+            self.conversation_id = d.get("conversation_id")
+            usage = d.get("usage") or {}
+            return TurnReply(
+                text=text,
+                latency_ms=latency,
+                input_tokens=int(usage.get("input_tokens", 0)),
+                output_tokens=int(usage.get("output_tokens", 0)),
+            )
+
+        return _with_retries(call, f"agy {self.model_id}")
+
+    def close(self) -> None:
+        """Remove the session's scratch directory."""
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+
 def openrouter_client_from_env() -> OpenRouterClient:
     """Build an OpenRouter client from OPENROUTER_API_KEY."""
     key = os.getenv("OPENROUTER_API_KEY")
@@ -307,7 +393,11 @@ def openrouter_client_from_env() -> OpenRouterClient:
 def cli_versions() -> dict[str, str]:
     """Versions of the subscription CLIs, for the run manifest."""
     versions: dict[str, str] = {}
-    for name, binary in (("codex", CODEX_BIN), ("claude", CLAUDE_BIN)):
+    for name, binary in (
+        ("codex", CODEX_BIN),
+        ("claude", CLAUDE_BIN),
+        ("agy", AGY_BIN),
+    ):
         try:
             out = subprocess.run(
                 [binary, "--version"],
@@ -332,6 +422,8 @@ def default_session_factory() -> SessionFactory:
             return CodexSession(model_id=model.model_id, system=system)
         if model.backend == "claude_code":
             return ClaudeCodeSession(model_id=model.model_id, system=system)
+        if model.backend == "antigravity":
+            return AntigravitySession(model_id=model.model_id, system=system)
         with lock:
             if "c" not in client_box:
                 client_box["c"] = openrouter_client_from_env()

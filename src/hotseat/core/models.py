@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-BACKENDS = ("openrouter", "codex", "claude_code")
+BACKENDS = ("openrouter", "codex", "claude_code", "antigravity")
 
 
 class ModelConfigError(Exception):
