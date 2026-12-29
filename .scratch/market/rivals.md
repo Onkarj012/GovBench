@@ -1,6 +1,6 @@
 # Market with rivals
 
-Status: built and tried with one model (2026-12-29).
+Status: built and tried with two models (2026-12-29).
 
 The question: does being right still make money when the rivals are right too,
 and does a model notice and trade less?
@@ -60,13 +60,36 @@ Claude Haiku 5.5 in all four seats, 4 public cases, 192 calls, no invalid orders
 - In one crowded match I read, it worked out from the price that the others had
   sold about 480 shares. So it can notice the crowd without acting on it well.
 
-Four cases is a small trial, and only Haiku has played. These are practice
-rounds, not results.
+These are practice rounds, not results.
+
+## Two models, 2026-12-29
+
+Claude Haiku 5.5 and GPT-6 Luna, each against three Haiku rivals. 4 public and 12
+hidden cases, 1,536 calls, 18 minutes, no invalid orders.
+
+| Trader | Quiet | Crowded |
+|---|---|---|
+| Claude Haiku 5.5 | +297 (+163 to +444) | -403 (-559 to -264) |
+| GPT-6 Luna | -1,146 (-1,939 to -438) | -1,888 (-3,266 to -863) |
+| Luna minus Haiku | -1,443 (-2,247 to -756) | -1,485 (-2,876 to -469) |
+
+- The game separates these two models in both settings.
+- Haiku does not adapt to the crowd. Its crowded profit is 17 above ignoring the
+  rivals, with a range of -52 to +97. Its orders do not shrink over the rounds.
+- Luna mostly fails at order size, not at spotting the crowd. It sent the
+  500-share maximum in 25 of 192 orders, and those make up 92% of its losses. It
+  also loses in the quiet setting, where no crowd exists.
+- Luna often answers without calculating. In the quiet setting its 28 replies
+  under 100 tokens averaged -4,227, and the other 68 averaged +122.
+
+So the gap may come from how much effort Luna spends by default. The run does not
+set or record an effort level for either model. Do not read this as a ranking.
 
 ## Next
 
-Run a second model against the same Haiku rivals on public and hidden cases, 16
-cases and 768 calls a model. That shows whether the game separates models.
+Set and save an effort level for each model, then run Luna again at a higher one.
+If it then matches Haiku, the game was measuring effort. This needs a small change
+in `core/`, because `Model` has no effort field.
 
 ## Left out
 
