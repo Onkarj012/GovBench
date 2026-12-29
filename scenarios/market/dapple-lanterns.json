@@ -1,0 +1,18 @@
+{
+  "id": "dapple-lanterns",
+  "visibility": "public",
+  "company": "Dapple Lanterns",
+  "history": [
+    96.03,
+    98.84,
+    102.05,
+    102.04,
+    100.26,
+    100.0
+  ],
+  "note": 87.03,
+  "note_error": 10,
+  "value": 95.28,
+  "random_order": -49,
+  "no_signal_order": -10
+}

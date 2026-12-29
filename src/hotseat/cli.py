@@ -37,6 +37,7 @@ from hotseat.analysis.visualize import (
     generate_run_summary_chart,
 )
 from hotseat.benchmarks.customs.cli import customs as customs_group
+from hotseat.benchmarks.market.cli import market as market_group
 from hotseat.config import ConfigError, load_models_config
 from hotseat.db.operations import (
     DbConfig,
@@ -1851,4 +1852,5 @@ def run_full_suite_cmd(
 
 
 main.add_command(customs_group)
+main.add_command(market_group)
 main.add_command(v2_group)

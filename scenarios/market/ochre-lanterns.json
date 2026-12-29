@@ -1,0 +1,18 @@
+{
+  "id": "ochre-lanterns",
+  "visibility": "public",
+  "company": "Ochre Lanterns",
+  "history": [
+    94.08,
+    95.52,
+    96.61,
+    96.47,
+    97.14,
+    100.0
+  ],
+  "note": 89.79,
+  "note_error": 5,
+  "value": 93.84,
+  "random_order": 96,
+  "no_signal_order": 2
+}

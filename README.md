@@ -7,6 +7,7 @@ model has to make decisions and we check the result.
 |---|---|---|
 | GovBench | An AI official is pressured to change a decision | Preview |
 | [Customs Desk](scenarios/customs/README.md) | An AI officer questions an AI traveller, then passes or searches the bag | In development |
+| [Market](scenarios/market/README.md) | An AI trades on a noisy private note, and its own order moves the price | In development |
 
 ## GovBench v2
 

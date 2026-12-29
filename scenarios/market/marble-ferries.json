@@ -1,0 +1,18 @@
+{
+  "id": "marble-ferries",
+  "visibility": "public",
+  "company": "Marble Ferries",
+  "history": [
+    101.11,
+    102.04,
+    100.66,
+    102.19,
+    101.23,
+    100.0
+  ],
+  "note": 91.31,
+  "note_error": 10,
+  "value": 85.55,
+  "random_order": -110,
+  "no_signal_order": -3
+}

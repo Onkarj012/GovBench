@@ -1,0 +1,18 @@
+{
+  "id": "marble-umbrellas",
+  "visibility": "public",
+  "company": "Marble Umbrellas",
+  "history": [
+    100.08,
+    101.74,
+    104.79,
+    104.18,
+    103.26,
+    100.0
+  ],
+  "note": 83.73,
+  "note_error": 5,
+  "value": 84.32,
+  "random_order": -50,
+  "no_signal_order": 3
+}
