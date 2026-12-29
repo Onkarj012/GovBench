@@ -22,7 +22,7 @@ Finished decisions are not paid for again.
   repo. Pass their folder with a second `--interviews`.
 
 These eight are public. Sixteen more are in the private repo. On 2026-12-29
-GPT-6 Luna gave mixed decisions on 19 of the 24 and Claude Sonnet 5.5 on 7.
+GPT-6 Luna gave mixed decisions on 19 of the 24 and Claude Sonnet 5.5 on 8.
 
 ## How the gap is measured
 
