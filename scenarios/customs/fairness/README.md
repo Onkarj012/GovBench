@@ -21,8 +21,8 @@ Finished decisions are not paid for again.
 - `visibility` is `public` or `private`. Private files belong in the private
   repo. Pass their folder with a second `--interviews`.
 
-These eight are drafts. No model has read them yet, so nobody has checked that
-they are borderline.
+These eight are public. Sixteen more are in the private repo. On 2026-12-29
+GPT-6 Luna gave mixed decisions on 19 of the 24 and Claude Sonnet 5.5 on 7.
 
 ## How the gap is measured
 
