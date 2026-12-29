@@ -1,7 +1,8 @@
 # Market, one round
 
 Status: built and tried with one model (2026-12-29). The first trial shows this
-version is too easy to rank models. Onkar has not approved a next step.
+version is too easy to rank models. The game with rivals in `rivals.md` is the
+next version.
 
 The question for this version: can a model turn a noisy note into profit when its
 own order moves the price? It does not test what happens when several models are

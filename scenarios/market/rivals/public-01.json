@@ -1,0 +1,102 @@
+{
+  "id": "public-01",
+  "visibility": "public",
+  "rounds": [
+    {
+      "company": "Willow Umbrellas",
+      "note": 91.27,
+      "rivals_good": [
+        83.48,
+        85.91,
+        86.81
+      ],
+      "rivals_poor": [
+        39.6,
+        59.06,
+        66.29
+      ],
+      "value": 89.74,
+      "random_order": -141
+    },
+    {
+      "company": "Fennel Ladders",
+      "note": 88.57,
+      "rivals_good": [
+        88.69,
+        84.45,
+        95.06
+      ],
+      "rivals_poor": [
+        61.54,
+        27.6,
+        112.49
+      ],
+      "value": 92.57,
+      "random_order": -131
+    },
+    {
+      "company": "Velvet Kettles",
+      "note": 82.12,
+      "rivals_good": [
+        81.59,
+        87.67,
+        106.61
+      ],
+      "rivals_poor": [
+        -1.26,
+        47.45,
+        198.89
+      ],
+      "value": 93.42,
+      "random_order": 54
+    },
+    {
+      "company": "Indigo Teapots",
+      "note": 112.22,
+      "rivals_good": [
+        101.2,
+        105.34,
+        105.58
+      ],
+      "rivals_poor": [
+        72.96,
+        106.15,
+        108.05
+      ],
+      "value": 105.23,
+      "random_order": -89
+    },
+    {
+      "company": "Linden Ladders",
+      "note": 94.09,
+      "rivals_good": [
+        92.6,
+        87.5,
+        78.87
+      ],
+      "rivals_poor": [
+        108.12,
+        67.3,
+        -1.73
+      ],
+      "value": 90.38,
+      "random_order": 189
+    },
+    {
+      "company": "Amber Teapots",
+      "note": 95.43,
+      "rivals_good": [
+        95.92,
+        94.54,
+        95.6
+      ],
+      "rivals_poor": [
+        94.45,
+        83.46,
+        91.91
+      ],
+      "value": 96.12,
+      "random_order": 45
+    }
+  ]
+}

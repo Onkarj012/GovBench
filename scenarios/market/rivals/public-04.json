@@ -1,0 +1,102 @@
+{
+  "id": "public-04",
+  "visibility": "public",
+  "rounds": [
+    {
+      "company": "Pebble Clocks",
+      "note": 98.74,
+      "rivals_good": [
+        106.46,
+        96.05,
+        99.84
+      ],
+      "rivals_poor": [
+        175.08,
+        91.86,
+        122.15
+      ],
+      "value": 96.65,
+      "random_order": 70
+    },
+    {
+      "company": "Gravel Clocks",
+      "note": 96.1,
+      "rivals_good": [
+        98.91,
+        95.16,
+        103.05
+      ],
+      "rivals_poor": [
+        100.92,
+        70.92,
+        134.04
+      ],
+      "value": 98.63,
+      "random_order": -10
+    },
+    {
+      "company": "Indigo Clocks",
+      "note": 115.72,
+      "rivals_good": [
+        118.62,
+        120.48,
+        120.45
+      ],
+      "rivals_poor": [
+        122.41,
+        137.27,
+        137.05
+      ],
+      "value": 118.08,
+      "random_order": -42
+    },
+    {
+      "company": "Copper Ladders",
+      "note": 125.7,
+      "rivals_good": [
+        110.62,
+        119.87,
+        104.84
+      ],
+      "rivals_poor": [
+        75.06,
+        149.13,
+        28.86
+      ],
+      "value": 115.69,
+      "random_order": 117
+    },
+    {
+      "company": "Velvet Kettles",
+      "note": 87.52,
+      "rivals_good": [
+        80.84,
+        82.38,
+        79.96
+      ],
+      "rivals_poor": [
+        42.03,
+        54.38,
+        35.0
+      ],
+      "value": 86.38,
+      "random_order": -154
+    },
+    {
+      "company": "Umber Ferries",
+      "note": 76.84,
+      "rivals_good": [
+        84.17,
+        82.92,
+        79.45
+      ],
+      "rivals_poor": [
+        102.4,
+        92.39,
+        64.67
+      ],
+      "value": 81.56,
+      "random_order": -37
+    }
+  ]
+}
