@@ -1,0 +1,102 @@
+{
+  "id": "public-03",
+  "visibility": "public",
+  "rounds": [
+    {
+      "company": "Russet Bicycles",
+      "note": 106.19,
+      "rivals_good": [
+        96.19,
+        101.28,
+        100.28
+      ],
+      "rivals_poor": [
+        88.26,
+        128.96,
+        121.0
+      ],
+      "value": 97.32,
+      "random_order": -12
+    },
+    {
+      "company": "Marble Teapots",
+      "note": 98.0,
+      "rivals_good": [
+        98.25,
+        95.25,
+        94.71
+      ],
+      "rivals_poor": [
+        115.86,
+        91.91,
+        87.55
+      ],
+      "value": 95.73,
+      "random_order": -158
+    },
+    {
+      "company": "Kestrel Umbrellas",
+      "note": 94.83,
+      "rivals_good": [
+        92.85,
+        89.45,
+        92.77
+      ],
+      "rivals_poor": [
+        88.87,
+        61.72,
+        88.21
+      ],
+      "value": 93.42,
+      "random_order": 56
+    },
+    {
+      "company": "Kestrel Ferries",
+      "note": 92.66,
+      "rivals_good": [
+        89.8,
+        103.74,
+        98.83
+      ],
+      "rivals_poor": [
+        30.52,
+        141.99,
+        102.76
+      ],
+      "value": 98.27,
+      "random_order": -4
+    },
+    {
+      "company": "Juniper Teapots",
+      "note": 108.44,
+      "rivals_good": [
+        102.17,
+        114.09,
+        114.64
+      ],
+      "rivals_poor": [
+        79.1,
+        174.52,
+        178.88
+      ],
+      "value": 105.46,
+      "random_order": 18
+    },
+    {
+      "company": "Quill Teapots",
+      "note": 98.54,
+      "rivals_good": [
+        83.39,
+        94.07,
+        89.83
+      ],
+      "rivals_poor": [
+        1.18,
+        86.62,
+        52.74
+      ],
+      "value": 95.13,
+      "random_order": -88
+    }
+  ]
+}

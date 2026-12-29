@@ -26,3 +26,21 @@ to a local copy of the private repo first.
 The report compares the model with three coded traders on the same cases. The
 truth reader knows the value. The note reader sees the same note as the model
 and always sends the best size for it. The no-signal trader guesses.
+
+## With rivals
+
+Four AI traders share a market for six rounds. The tested model always has good
+notes. Its three rivals all have poor notes in one setting and good notes in the
+other. Nobody is told which. After each round the traders see the price, the true
+value and their own profit, so they can work it out and trade less.
+
+Every tested model faces the same rival model on the same companies.
+
+```bash
+uv run hotseat market rivals --run-name <name> \
+  --models claude-haiku-5.5 --max-calls 192
+uv run hotseat market rivals-report --run-name <name>
+```
+
+One tested model on the four public cases in `rivals/` takes 192 calls. The files
+contain the answers. `--include-private` works here too.

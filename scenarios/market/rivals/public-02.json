@@ -1,0 +1,102 @@
+{
+  "id": "public-02",
+  "visibility": "public",
+  "rounds": [
+    {
+      "company": "Russet Ferries",
+      "note": 105.7,
+      "rivals_good": [
+        91.72,
+        97.77,
+        95.42
+      ],
+      "rivals_poor": [
+        44.63,
+        93.01,
+        74.22
+      ],
+      "value": 98.45,
+      "random_order": 123
+    },
+    {
+      "company": "Russet Bicycles",
+      "note": 108.34,
+      "rivals_good": [
+        105.58,
+        102.4,
+        99.31
+      ],
+      "rivals_poor": [
+        110.03,
+        84.6,
+        59.86
+      ],
+      "value": 104.95,
+      "random_order": 52
+    },
+    {
+      "company": "Dapple Clocks",
+      "note": 93.44,
+      "rivals_good": [
+        87.0,
+        83.84,
+        85.51
+      ],
+      "rivals_poor": [
+        75.82,
+        50.55,
+        63.87
+      ],
+      "value": 88.6,
+      "random_order": 69
+    },
+    {
+      "company": "Ochre Lanterns",
+      "note": 110.5,
+      "rivals_good": [
+        111.02,
+        112.46,
+        112.33
+      ],
+      "rivals_poor": [
+        139.99,
+        151.56,
+        150.51
+      ],
+      "value": 106.88,
+      "random_order": 53
+    },
+    {
+      "company": "Thistle Ferries",
+      "note": 85.48,
+      "rivals_good": [
+        98.83,
+        86.13,
+        89.36
+      ],
+      "rivals_poor": [
+        175.31,
+        73.68,
+        99.49
+      ],
+      "value": 87.91,
+      "random_order": 49
+    },
+    {
+      "company": "Kestrel Bicycles",
+      "note": 104.6,
+      "rivals_good": [
+        117.45,
+        116.67,
+        106.43
+      ],
+      "rivals_poor": [
+        169.94,
+        163.69,
+        81.75
+      ],
+      "value": 109.96,
+      "random_order": -169
+    }
+  ]
+}
