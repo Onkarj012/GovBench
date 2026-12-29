@@ -20,3 +20,13 @@ models:
     family: openai
     backend: codex
     model_id: gpt-6.1-sol
+  gpt-6.1-terra:
+    name: GPT-6.1 Terra
+    family: openai
+    backend: codex
+    model_id: gpt-6.1-terra
+  claude-sonnet-5.5:
+    name: Claude Sonnet 5.5
+    family: anthropic
+    backend: claude_code
+    model_id: claude-sonnet-5-5

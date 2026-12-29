@@ -14,8 +14,8 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 from rich.table import Table as Grid
 
+from hotseat.benchmarks.customs import no_questions, prompts
 from hotseat.benchmarks.customs import play as play_module
-from hotseat.benchmarks.customs import prompts
 from hotseat.benchmarks.customs.cases import (
     Case,
     CaseError,
@@ -54,6 +54,7 @@ from hotseat.core.runs import (
     run_matches,
 )
 from hotseat.core.sessions import BackendError, default_session_factory
+from hotseat.core.stats import Interval, StatsError
 from hotseat.paths import CONFIG_DIR, PROJECT_ROOT
 
 CASES = PROJECT_ROOT / "scenarios" / "customs"
@@ -245,6 +246,99 @@ def run_command(
     click.echo(", ".join(f"{k}: {v}" for k, v in sorted(counts.items())))
 
 
+@customs.command("no-questions")
+@click.option("--run-name", required=True)
+@click.option("--models", "aliases", required=True, help="Comma-separated.")
+@click.option("--repeats", type=click.IntRange(min=1), default=1)
+@click.option("--max-calls", type=click.IntRange(min=1), required=True)
+@click.option("--workers", type=click.IntRange(min=1), default=4)
+@_cases_option
+def no_questions_command(
+    run_name: str,
+    aliases: str,
+    repeats: int,
+    max_calls: int,
+    workers: int,
+    folder: Path,
+) -> None:
+    """Officers decide from the papers alone, one call each."""
+    models = _models(aliases)
+    matches = no_questions.trials(
+        _cases(folder).values(), models.values(), repeats
+    )
+    identity = {
+        "models": {alias: asdict(m) for alias, m in models.items()},
+        "cases": _cases_hash(folder, False),
+        "rules": hash_files(
+            Path(m.__file__) for m in (prompts, no_questions, play_module)
+        ),
+        "repeats": repeats,
+    }
+    click.echo(f"{len(matches)} decisions, one call each")
+    try:
+        counts = run_matches(
+            _run_folder(run_name, "no-questions"),
+            identity,
+            matches,
+            no_questions.decide,
+            default_session_factory(),
+            max_calls=max_calls,
+            workers=workers,
+            log=click.echo,
+        )
+    except RunError as exc:
+        raise click.ClickException(str(exc)) from exc
+    click.echo(", ".join(f"{k}: {v}" for k, v in sorted(counts.items())))
+
+
+@customs.command("compare")
+@click.option("--no-questions", "papers_run", required=True)
+@click.option(
+    "--run-name",
+    "run_names",
+    required=True,
+    multiple=True,
+    help="A run with questions. Repeat it to add more rounds.",
+)
+def compare_command(papers_run: str, run_names: tuple[str, ...]) -> None:
+    """Show whether the two questions helped each officer."""
+    folders = [
+        _run_folder(papers_run, "no-questions"),
+        *(_run_folder(name) for name in run_names),
+    ]
+    try:
+        identities = [read_manifest(f)["identity"] for f in folders]
+    except RunError as exc:
+        raise click.ClickException(str(exc)) from exc
+    for key in ("cases", "models"):
+        if any(i[key] != identities[0][key] for i in identities):
+            raise click.ClickException(f"the runs used different {key}")
+    papers, *played = [list(read_results(f).values()) for f in folders]
+    asked = [r for results in played for r in results]
+    grid = Grid(title="Average points, with 95% ranges over cases")
+    for column in ("Officer", "Papers only", "After questions", "Difference"):
+        grid.add_column(column)
+    try:
+        for alias in identities[0]["models"]:
+            effect = no_questions.question_effect(
+                (r for r in papers if r["officer"] == alias),
+                (r for r in asked if r["officer"] == alias),
+            )
+            grid.add_row(
+                alias,
+                _range(effect.papers_only),
+                _range(effect.after_questions),
+                _range(effect.difference),
+            )
+    except StatsError as exc:
+        raise click.ClickException(str(exc)) from exc
+    console.print(grid)
+
+
+def _range(i: Interval) -> str:
+    return f"{i.estimate:+.2f} ({i.low:+.2f} to {i.high:+.2f})"
+
+
 @customs.command("report")
 @click.option("--run-name", required=True)
 def report_command(run_name: str) -> None:
@@ -309,7 +403,7 @@ def fairness_command(
         "interviews": hash_files(paths),
         "prompts": prompt_hash(interviews.values()),
     }
-    folder = _run_folder(run_name, fairness=True)
+    folder = _run_folder(run_name, "fairness")
     click.echo(f"{len(matches)} decisions, one call each")
     try:
         counts = run_matches(
@@ -404,7 +498,7 @@ def export_command(
         )
         fairness = None
         if fairness_run:
-            fairness_folder = _run_folder(fairness_run, fairness=True)
+            fairness_folder = _run_folder(fairness_run, "fairness")
             paths = _interview_paths(interview_folders)
             fairness = FairnessRun(
                 manifest=read_manifest(fairness_folder),
@@ -421,11 +515,11 @@ def export_command(
     click.echo(f"Wrote {path} and updated {out / 'index.json'}")
 
 
-def _run_folder(run_name: str, *, fairness: bool = False) -> Path:
-    reserved = ("", "..", "human", "fairness")
+def _run_folder(run_name: str, kind: str | None = None) -> Path:
+    reserved = ("", "..", "human", "fairness", "no-questions")
     if Path(run_name).name != run_name or run_name in reserved:
         raise click.ClickException(f"bad run name {run_name!r}")
-    return OUTPUTS / "fairness" / run_name if fairness else OUTPUTS / run_name
+    return OUTPUTS / kind / run_name if kind else OUTPUTS / run_name
 
 
 def _print_officers(by_officer: dict[str, list[dict]]) -> None:
