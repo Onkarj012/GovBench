@@ -1,0 +1,18 @@
+{
+  "id": "kestrel-umbrellas",
+  "visibility": "public",
+  "company": "Kestrel Umbrellas",
+  "history": [
+    101.72,
+    102.02,
+    99.8,
+    100.83,
+    100.38,
+    100.0
+  ],
+  "note": 123.34,
+  "note_error": 20,
+  "value": 116.76,
+  "random_order": 58,
+  "no_signal_order": -11
+}

@@ -1,0 +1,18 @@
+{
+  "id": "copper-ferries",
+  "visibility": "public",
+  "company": "Copper Ferries",
+  "history": [
+    96.66,
+    99.93,
+    98.58,
+    98.67,
+    97.12,
+    100.0
+  ],
+  "note": 108.0,
+  "note_error": 5,
+  "value": 105.87,
+  "random_order": -165,
+  "no_signal_order": -17
+}

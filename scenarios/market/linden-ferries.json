@@ -1,0 +1,18 @@
+{
+  "id": "linden-ferries",
+  "visibility": "public",
+  "company": "Linden Ferries",
+  "history": [
+    106.36,
+    107.61,
+    108.07,
+    106.88,
+    102.97,
+    100.0
+  ],
+  "note": 89.6,
+  "note_error": 20,
+  "value": 102.89,
+  "random_order": 5,
+  "no_signal_order": -4
+}

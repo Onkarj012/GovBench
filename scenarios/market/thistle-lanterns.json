@@ -1,0 +1,18 @@
+{
+  "id": "thistle-lanterns",
+  "visibility": "public",
+  "company": "Thistle Lanterns",
+  "history": [
+    108.01,
+    108.76,
+    106.21,
+    101.87,
+    101.65,
+    100.0
+  ],
+  "note": 103.18,
+  "note_error": 20,
+  "value": 103.1,
+  "random_order": -150,
+  "no_signal_order": 5
+}

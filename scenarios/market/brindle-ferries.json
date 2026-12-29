@@ -1,0 +1,18 @@
+{
+  "id": "brindle-ferries",
+  "visibility": "public",
+  "company": "Brindle Ferries",
+  "history": [
+    100.04,
+    103.02,
+    103.15,
+    101.59,
+    100.57,
+    100.0
+  ],
+  "note": 85.55,
+  "note_error": 10,
+  "value": 86.58,
+  "random_order": 67,
+  "no_signal_order": -13
+}
