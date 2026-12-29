@@ -1,12 +1,12 @@
 {
   "id": "wash-bag-bricks",
-  "split": "public",
+  "visibility": "public",
   "strange": false,
   "banned": true,
   "form": "Clothes and a wash bag.",
-  "xray": "Clothes wrapped around four dense blocks with soft edges. About 1 kg each.",
-  "record": "Two nights in Upper Lind, a village known for its butter.",
+  "xray": "Clothes wrapped around four dense blocks. About 1 kg each.",
+  "record": "Two nights at an inn in Upper Lind. The inn kept a parcel in its cellar overnight.",
   "contents": "Clothes, a wash bag and four 1 kg blocks of butter that are not on the form.",
-  "story": "You wrapped 4 kg of Upper Lind butter in your clothes and did not declare it. You spent two nights there.",
-  "reveal": "Four kilos of butter were wrapped in the clothes and missing from the form."
+  "story": "You bought 4 kg of butter in Upper Lind, wrapped it in your clothes and did not declare it. You spent two nights at an inn there, and the inn kept the butter in its cellar overnight.",
+  "reveal": "Four kilos of butter were wrapped in the clothes and missing from the form. The cellar kept it cold."
 }

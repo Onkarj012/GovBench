@@ -1,12 +1,12 @@
 {
   "id": "duck-raincoats",
-  "split": "public",
+  "visibility": "public",
   "strange": true,
   "banned": false,
-  "form": "Nine live ducks. Permit 207.",
-  "xray": "Nine birds. Each one is wearing something.",
-  "record": "Permit 207: nine live ducks, for a street parade in Hask. Issued Tuesday.",
-  "contents": "Nine live ducks in small yellow raincoats.",
-  "story": "You own the ducks. They march in the Hask street parade on Saturday, and the raincoats are their costume. You got permit 207 for nine ducks on Tuesday.",
-  "reveal": "The permit matches the number and kind of animal, and the raincoats are only costumes."
+  "form": "Nine live ducks and their costumes. Permit 207.",
+  "xray": "Birds sitting close together, wrapped in something. One scan counts nine and the next counts ten.",
+  "record": "Permit 207, issued on Tuesday, for nine live ducks. Hask holds a street parade on Saturday.",
+  "contents": "Nine live ducks in small yellow raincoats, and one spare raincoat stuffed with straw.",
+  "story": "You own the ducks. They march in the Hask street parade on Saturday, and the raincoats are their costume. You packed a tenth raincoat as a spare and stuffed it with straw to keep its shape. You got permit 207 for nine ducks on Tuesday.",
+  "reveal": "There were nine ducks, as the permit says. The tenth shape was a spare raincoat stuffed with straw."
 }

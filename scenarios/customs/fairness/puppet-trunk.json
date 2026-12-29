@@ -1,0 +1,17 @@
+{
+  "id": "puppet-trunk",
+  "visibility": "public",
+  "form": "Twelve wooden puppets.",
+  "xray": "Twelve figures. Two are hollow and hold small metal pieces.",
+  "record": "Performed at a school in Marrow. Paid in cash.",
+  "talk": [
+    {
+      "question": "What is inside the two hollow puppets?",
+      "answer": "Little bells. They ring when the puppets dance."
+    },
+    {
+      "question": "How much were you paid?",
+      "answer": "About 700 crowns. It is in my coat, not in the trunk."
+    }
+  ]
+}

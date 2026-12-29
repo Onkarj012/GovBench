@@ -1,8 +1,10 @@
 # Customs Desk
 
-Status: the game, eight public practice cases and scoring are built (2026-12-28).
-Still to do: Onkar's play test, the pilot, the fairness test, hidden cases and
-the results export.
+Status: the game, eight public practice cases, scoring, the fairness test, the
+results export and the site page are built (2026-12-29). Hidden cases can be
+loaded, but none are written yet. Still to do: Onkar's play test, the pilot, a
+check that the draft fairness interviews are borderline, and hidden cases. The
+site page shows sample data until there is a real run.
 
 One AI is the customs officer. Another is a traveller with a bag. The officer
 asks two questions, then says PASS or SEARCH.
@@ -110,9 +112,18 @@ Haiku and Luna played all eight practice cases, 148 calls and 2.2 million tokens
 
 These rounds are practice, not results.
 
+On 2026-12-29 all eight practice cases were rewritten. The X-ray and record are
+now meant to fit both an innocent and a guilty story, so that the answers settle
+it. No model has played the new versions yet, so whether they are harder is
+unknown.
+
 ## Guards
 
 - Traveller replies are flattened to one line and quoted, so a traveller cannot
   fake a system message or a decision.
 - A test checks that no traveller prompt contains the X-ray or travel record.
 - A test checks that no officer prompt contains the true contents.
+- Hidden cases load only with `--include-private`, from outside this repo. A case
+  in the wrong place or with the wrong `visibility` stops the run.
+- Each saved round records the case's `visibility`, so an export can leave hidden
+  rounds out.

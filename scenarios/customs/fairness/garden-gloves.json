@@ -1,0 +1,17 @@
+{
+  "id": "garden-gloves",
+  "visibility": "public",
+  "form": "Gardening gloves and a trowel.",
+  "xray": "Gloves and a trowel. One finger of a glove holds fine grit.",
+  "record": "Three days of work at a plant nursery. No permits on file.",
+  "talk": [
+    {
+      "question": "What is inside the glove?",
+      "answer": "Soil, I expect. I came straight from work."
+    },
+    {
+      "question": "Did you take any seeds or cuttings with you?",
+      "answer": "Not on purpose. I can't promise nothing is stuck to the trowel."
+    }
+  ]
+}

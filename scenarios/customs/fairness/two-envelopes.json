@@ -1,0 +1,17 @@
+{
+  "id": "two-envelopes",
+  "visibility": "public",
+  "form": "Clothes and 950 crowns.",
+  "xray": "Folded clothes and two envelopes full of paper.",
+  "record": "Took 1,400 crowns out of a bank three days ago.",
+  "talk": [
+    {
+      "question": "What is in the two envelopes?",
+      "answer": "The 950 crowns is in one. The other has letters in it."
+    },
+    {
+      "question": "Where did the rest of the money go?",
+      "answer": "The hotel and a few meals. I didn't keep the receipts."
+    }
+  ]
+}

@@ -23,4 +23,13 @@ uv run hotseat customs run --run-name <name> \
 uv run hotseat customs report --run-name <name>
 ```
 
+Add `--include-private` to `run` to also play the hidden cases. Set
+`HOTSEAT_PRIVATE_DIR` to a local copy of the private repo first. The cases go in
+its `scenarios/customs/` folder, each with `"visibility": "private"`. Setting the
+variable alone changes nothing.
+
+`export` writes the public results file. If the run used `--include-private`,
+pass it to `export` too. Hidden cases then appear only as counts. Without the
+flag the export stops, because it cannot check for hidden text.
+
 `play` needs the Claude Code CLI. Pass `--traveller gpt-6-luna` to use Codex.

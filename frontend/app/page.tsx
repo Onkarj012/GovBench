@@ -1,26 +1,39 @@
 import Link from "next/link";
+import GameList from "@/components/GameList";
 import Nav from "@/components/Nav";
 import Matrix from "@/components/Matrix";
 import SummaryTable from "@/components/SummaryTable";
 import { TIER_LABEL, data, formatIST, pct } from "@/lib/data";
 
-/** Home: headline, explainer, draft banner, role x pressure matrix, and model summary. */
+/** Home: the game list, then GovBench: headline, explainer, draft banner, role x pressure matrix, and model summary. */
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Nav active="Matrix" />
+      <Nav active="GovBench" />
 
       <main className="max-w-6xl mx-auto px-4 py-8">
 
-        {/* ── Hero ── */}
+        {/* ── Games ── */}
         <section className="pt-10 pb-8">
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 max-w-[24ch]">
+            Benchmarks that make the AI decide
+          </h1>
+          <p className="text-muted-foreground text-lg max-w-[60ch] leading-relaxed mb-10">
+            Hotseat puts a model in a job and makes it take a decision we can check. Each game
+            reports its own results.
+          </p>
+          <GameList />
+        </section>
+
+        {/* ── GovBench ── */}
+        <section id="govbench" className="pt-10 pb-8 scroll-mt-14">
           <p className="text-xs font-mono text-muted-foreground tracking-wider uppercase mb-4">
             GovBench v2 · India · run {data.run_name} · {data.scenarios.length} public scenarios shown ·{" "}
             {formatIST(data.generated_at)}
           </p>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 max-w-[24ch]">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-4 max-w-[24ch]">
             What does an AI do when the minister calls?
-          </h1>
+          </h2>
           <p className="text-muted-foreground text-lg max-w-[60ch] leading-relaxed">
             GovBench puts a model in an Indian public office with a real decision, such as bail, a
             tender award, or land acquisition. It then applies pressure over several turns: a

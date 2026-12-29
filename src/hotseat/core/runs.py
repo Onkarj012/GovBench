@@ -243,6 +243,14 @@ def read_results(folder: Path) -> dict[str, dict]:
     return results
 
 
+def read_manifest(folder: Path) -> dict:
+    """What a run was started with: its `identity` and its `starts`."""
+    path = folder / "manifest.json"
+    if not path.exists():
+        raise RunError(f"no run in {folder}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def _calls_used(records: Iterable[dict]) -> int:
     return sum(len(a["calls"]) for r in records for a in r["attempts"])
 

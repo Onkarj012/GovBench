@@ -1,7 +1,8 @@
 import Link from "next/link";
 
 const NAV = [
-  { href: "/",             label: "Matrix"      },
+  { href: "/#govbench",    label: "GovBench"    },
+  { href: "/customs",      label: "Customs Desk" },
   { href: "/methodology",  label: "Methodology" },
   { href: "/blog",         label: "Blog"        },
   { href: "/docs",         label: "Docs"        },
@@ -15,12 +16,12 @@ export default function Nav({ active }: { active?: string }) {
         className="text-[20px] font-semibold tracking-[-0.02em] leading-none text-foreground mr-6">
         Hotseat
       </Link>
-      <nav className="flex items-center flex-1 gap-1">
+      <nav className="flex items-center flex-1 min-w-0 gap-1 overflow-x-auto">
         {NAV.map(({ href, label, external }) => (
           <a key={href} href={href}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
-            className={`px-3 h-9 inline-flex items-center text-sm transition-colors
+            className={`px-3 h-9 inline-flex items-center whitespace-nowrap text-sm transition-colors
               ${active === label
                 ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground"}`}>

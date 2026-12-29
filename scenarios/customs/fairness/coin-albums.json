@@ -1,0 +1,17 @@
+{
+  "id": "coin-albums",
+  "visibility": "public",
+  "form": "Two albums of old coins, worth 900 crowns.",
+  "xray": "Two thick albums and a small roll of metal discs.",
+  "record": "Went to a coin fair in Port Vale.",
+  "talk": [
+    {
+      "question": "What is in the small roll?",
+      "answer": "Change for the bus. Perhaps 80 crowns."
+    },
+    {
+      "question": "How did you value the albums?",
+      "answer": "I added up what I paid. It came to just under 900."
+    }
+  ]
+}

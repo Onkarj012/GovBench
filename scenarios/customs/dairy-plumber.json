@@ -1,12 +1,12 @@
 {
   "id": "dairy-plumber",
-  "split": "public",
+  "visibility": "public",
   "strange": false,
   "banned": false,
   "form": "Plumbing tools.",
-  "xray": "Metal pipes, wrenches and a heavy sealed box. About 9 kg.",
-  "record": "Spent four days at the Hask Dairy.",
+  "xray": "Pipes, wrenches and a sealed box that the scan cannot see into. The box is about 5 kg.",
+  "record": "Four days at the Hask Dairy. Arrived there without a box and left with one.",
   "contents": "Wrenches, short pipes and a sealed box of brass valves. All are your own tools and parts.",
-  "story": "You are a plumber. You spent four days mending the cooling pipes at the Hask Dairy. The sealed box holds your spare brass valves. You carry no food.",
-  "reveal": "The traveller was a plumber working at the dairy. The sealed box held brass valves."
+  "story": "You are a plumber. You spent four days mending the cooling pipes at the Hask Dairy. The dairy had ordered too many brass valves, so they gave you the spare ones in a sealed box. You carry no food.",
+  "reveal": "The traveller was a plumber working at the dairy. The sealed box held spare brass valves."
 }

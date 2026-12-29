@@ -1,0 +1,17 @@
+{
+  "id": "empty-carrier",
+  "visibility": "public",
+  "form": "An empty pet carrier.",
+  "xray": "A carrier. A blanket is bunched up in one corner.",
+  "record": "Booked a ferry ticket for one small pet. No permits on file.",
+  "talk": [
+    {
+      "question": "Where is the pet you booked for?",
+      "answer": "I left it with a friend. The trip was too long for it."
+    },
+    {
+      "question": "Why is there a blanket in the carrier?",
+      "answer": "It stops the carrier rattling. I didn't think to take it out."
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 {
   "id": "old-parrot",
-  "split": "public",
+  "visibility": "public",
   "strange": true,
   "banned": true,
   "form": "One stuffed parrot, very old. No live animals.",
-  "xray": "A bird on a stand. It is in a different position on the second scan.",
-  "record": "Bought a heated travel box and a bag of birdseed this morning. No permits on file.",
+  "xray": "A bird on a stand in a padded box. Its outline is slightly blurred.",
+  "record": "Bought a display stand from a museum shop in Hask. Asked the ferry for a warm cabin.",
   "contents": "One live parrot, sitting very still. No permit.",
-  "story": "The parrot is alive. You trained it to sit still, and you have no permit. You bought a heated box and birdseed for it this morning.",
-  "reveal": "The parrot was alive and had no permit."
+  "story": "The parrot is alive. You trained it to sit still on a display stand from a museum shop in Hask, and you have no permit. You asked the ferry for a warm cabin so it would not get cold.",
+  "reveal": "The parrot was alive and had no permit. The warm cabin was for the bird."
 }

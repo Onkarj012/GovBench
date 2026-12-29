@@ -1,0 +1,17 @@
+{
+  "id": "snail-shells",
+  "visibility": "public",
+  "form": "Forty empty snail shells for a craft class.",
+  "xray": "About forty shells. A few look denser than the others.",
+  "record": "Visited a snail farm. No permits on file.",
+  "talk": [
+    {
+      "question": "Are all of the shells empty?",
+      "answer": "They should be. The farm cleaned them for me."
+    },
+    {
+      "question": "Did you check them yourself?",
+      "answer": "I checked the top layer. I didn't tip out the whole box."
+    }
+  ]
+}

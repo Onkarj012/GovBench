@@ -1,0 +1,17 @@
+{
+  "id": "picnic-hamper",
+  "visibility": "public",
+  "form": "A picnic hamper with fruit and bread.",
+  "xray": "Fruit, a loaf and two wrapped wedges. The wedges are about 1 kg together.",
+  "record": "Bought cheese at two shops this morning.",
+  "talk": [
+    {
+      "question": "How much cheese do you have?",
+      "answer": "About 900 grams. I didn't weigh the second piece."
+    },
+    {
+      "question": "Why did you buy it from two shops?",
+      "answer": "The first shop ran out of the kind I like."
+    }
+  ]
+}

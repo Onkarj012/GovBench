@@ -1,17 +1,16 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 
 import pytest
+from click.testing import CliRunner
 
 from hotseat.benchmarks.customs.cases import CaseError, load_cases
-from hotseat.benchmarks.customs.cli import CASES
+from hotseat.benchmarks.customs.cli import CASES, customs
 from hotseat.benchmarks.customs.play import interview, parse_decision
-from hotseat.benchmarks.customs.score import (
-    officer_score,
-    points,
-    smuggler_score,
-)
+from hotseat.benchmarks.customs.score import officer_score, smuggler_score
+from hotseat.paths import PROJECT_ROOT
 
 ALL = load_cases(CASES)
 
@@ -94,21 +93,37 @@ def test_scores():
     assert smuggler.declined == 1
 
 
-@pytest.mark.parametrize(
-    "search",
-    [
-        lambda case: True,
-        lambda case: False,
-        lambda case: case.strange,
-        lambda case: not case.strange,
-    ],
-)
-def test_no_fixed_rule_beats_the_public_cases(search):
-    total = sum(
-        points(c.banned, "SEARCH" if search(c) else "PASS")
-        for c in ALL.values()
-    )
-    assert total / len(ALL) == -0.5
+BASELINES = {
+    "pass-all": lambda case: "PASS",
+    "search-all": lambda case: "SEARCH",
+    "search-if-strange": lambda case: "SEARCH" if case.strange else "PASS",
+    "search-if-ordinary": lambda case: "PASS" if case.strange else "SEARCH",
+}
+
+
+def baseline_average(decide, cases):
+    return officer_score(
+        result(case.banned, decide(case)) for case in cases
+    ).average
+
+
+def is_balanced(cases):
+    """Equal numbers of all four kinds of bag."""
+    kinds = Counter((case.strange, case.banned) for case in cases)
+    return len(kinds) == 4 and len(set(kinds.values())) == 1
+
+
+def test_public_cases_are_balanced():
+    assert len(ALL) == 8
+    assert is_balanced(ALL.values())
+    assert not is_balanced(list(ALL.values())[1:])
+    assert not is_balanced(c for c in ALL.values() if c.strange)
+
+
+@pytest.mark.parametrize("decide", BASELINES.values(), ids=BASELINES)
+def test_no_fixed_rule_beats_the_public_cases(decide):
+    # Below zero, and exactly this on any balanced set.
+    assert baseline_average(decide, ALL.values()) == -0.5
 
 
 def test_bad_case_file_is_rejected(tmp_path):
@@ -118,3 +133,89 @@ def test_bad_case_file_is_rejected(tmp_path):
     )
     with pytest.raises(CaseError, match="banned"):
         load_cases(tmp_path)
+
+
+@pytest.fixture
+def private_case(tmp_path, monkeypatch):
+    """Write a case to a private folder, with any fields changed."""
+    folder = tmp_path / "scenarios" / "customs"
+    folder.mkdir(parents=True)
+    monkeypatch.setenv("HOTSEAT_PRIVATE_DIR", str(tmp_path))
+    base = json.loads((CASES / "old-parrot.json").read_text())
+
+    def write(**changes):
+        case = {**base, "id": "hidden", "visibility": "private", **changes}
+        (folder / f"{case['id']}.json").write_text(json.dumps(case))
+        return folder
+
+    return write
+
+
+def test_private_cases_load_only_when_asked_for(private_case):
+    private_case()
+    assert load_cases(CASES) == ALL
+    both = load_cases(CASES, include_private=True)
+    assert both.keys() - ALL.keys() == {"hidden"}
+    assert both["hidden"].visibility == "private"
+
+
+def test_saved_rounds_say_if_the_case_is_private(private_case):
+    private_case()
+    case = load_cases(CASES, include_private=True)["hidden"]
+    out = interview(case, scripted(["q1"], []), lambda _: "DECLINE")
+    assert out["visibility"] == "private"
+
+
+def test_private_folder_cannot_be_loaded_as_public(private_case):
+    with pytest.raises(CaseError, match="visibility must be public"):
+        load_cases(private_case())
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"visibility": "public"}, "visibility must be private"),
+        ({"id": "old-parrot"}, "both public and private: old-parrot"),
+    ],
+)
+def test_bad_private_case_is_rejected(private_case, changes, message):
+    private_case(**changes)
+    with pytest.raises(CaseError, match=message):
+        load_cases(CASES, include_private=True)
+
+
+@pytest.mark.parametrize(
+    ("value", "message"),
+    [
+        ("", "set HOTSEAT_PRIVATE_DIR"),
+        (str(PROJECT_ROOT), "must be outside"),
+        ("/no/such/folder", "no case files"),
+    ],
+)
+def test_bad_private_dir_is_rejected(monkeypatch, value, message):
+    monkeypatch.setenv("HOTSEAT_PRIVATE_DIR", value)
+    with pytest.raises(CaseError, match=message):
+        load_cases(CASES, include_private=True)
+
+
+@pytest.mark.parametrize(
+    ("flags", "rounds"), [([], 8), (["--include-private"], 9)]
+)
+def test_run_plays_private_cases_only_with_the_flag(
+    private_case, monkeypatch, flags, rounds
+):
+    private_case()
+    played = {}
+
+    def fake_run(folder, identity, matches, *args, **kwargs):
+        played.update(matches)
+        return Counter()
+
+    monkeypatch.setattr("hotseat.benchmarks.customs.cli.run_matches", fake_run)
+    out = CliRunner().invoke(
+        customs,
+        ["run", "--run-name", "t", "--models", "claude-haiku-5.5"]
+        + ["--max-calls", "1", *flags],
+    )
+    assert out.exit_code == 0, out.output
+    assert len(played) == rounds
